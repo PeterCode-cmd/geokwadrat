@@ -82,7 +82,8 @@ function makeGame(K) {
 
   /* ---------- a game of five rounds ---------- */
   const shuffle = l => { l = [...l]; for (let i = l.length; i > 1;) { const j = Math.random() * i-- | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
-  function pickPlaces(area) { const all = list[area], fresh = shuffle(all.filter(p => !store.seen.includes(p.id))), old = shuffle(all.filter(p => store.seen.includes(p.id))), out = []; for (const p of [...fresh, ...old]) if (out.length < ROUNDS && !out.some(o => o.name === p.name)) out.push(p); return out; }
+  const open = area => list[area].filter(p => !p.day || p.day < today()); // a new place shows up in Daily first and joins the game the day after
+  function pickPlaces(area) { const all = open(area), fresh = shuffle(all.filter(p => !store.seen.includes(p.id))), old = shuffle(all.filter(p => store.seen.includes(p.id))), out = []; for (const p of [...fresh, ...old]) if (out.length < ROUNDS && !out.some(o => o.name === p.name)) out.push(p); return out; }
   function setup() {
     const row = (id, items, on) => $(id).innerHTML = items.map(([k, a]) => `<button data-v="${k}" aria-pressed="${k == on}">${a}</button>`).join('');
     row('garea', Object.entries(AREA).map(([k, a]) => [k, a.t]), set.area); row('gtime', TIMES, set.time); const b = store.best[set.area + set.time]; $('gbest').textContent = b ? `Twój rekord w tym trybie: ${num(b)} z ${num(ROUNDS * 5000)}` : 'W tym trybie nie masz jeszcze rekordu.';
@@ -96,12 +97,14 @@ function makeGame(K) {
   async function begin(q, daily) { // the first city is ready: leave the menu
     if (G) leave(G.city); K.snow(false); next = q.first; G = { places: q.places, round: 0, total: 0, done: [], pins: [], state: 'load', ...daily }; return round();
   }
+  const again = () => !G || !G.daily ? 'Jeszcze raz' : G.live ? 'Zagraj w zwykłą grę' : 'Inny dzień';
   async function start() {
+    if (G && G.daily && !G.live) { leave(G.city); G = null; next = null; document.body.dataset.g = ''; return archive(); }
     if (G && G.daily) { G.state === 'sum' && leave(G.city); G = null; next = null; document.body.dataset.g = ''; setup(); ahead(); return K.go('setup'); }
     const b = $('gstart'), a = $('gagain'); b.disabled = a.disabled = true; b.textContent = a.textContent = 'Szukam miejsca...'; const area = set.area;
     try { await atlas(); const q = await plot(area); await q.first.wait; if (q.first.bad) throw q.first.bad; if (area !== set.area) return; plans[area] = null; begin(q); }
     catch (e) { plans[area] = null; K.toast(e.message || 'Nie udało się zacząć gry. Sprawdź internet.'); }
-    finally { b.disabled = a.disabled = false; b.textContent = 'Zaczynamy'; a.textContent = G && G.daily ? 'Zagraj w zwykłą grę' : 'Jeszcze raz'; }
+    finally { b.disabled = a.disabled = false; b.textContent = 'Zaczynamy'; a.textContent = again(); }
   }
   async function round() {
     const g = G, p = g.places[g.round]; if (!next || next.p !== p || next.bad) next = prepare(p);
@@ -118,7 +121,7 @@ function makeGame(K) {
   const dist = d => d < 1 ? 'mniej niż kilometr' : d < 10 ? num(Math.round(d * 10) / 10) + ' km' : num(Math.round(d)) + ' km';
   function guess() {
     if (!G || G.state !== 'guess') return; const p = G.places[G.round], a = AREA[area()], d = pin ? km(pin.at, [p.lon, p.lat]) : null; let pts = d === null ? 0 : Math.round(5000 * Math.exp(-Math.max(0, d - a.free) / a.reach)); if (G.hint) pts = Math.round(pts * .7);
-    G.state = 'result'; document.body.dataset.g = 'result'; K.hush(); G.total += pts; const r = { p, d, pts, at: pin && pin.at }; G.done.push(r); if (!store.seen.includes(p.id)) store.seen.push(p.id); if (list[p.area].every(q => store.seen.includes(q.id))) store.seen = store.seen.filter(i => !list[p.area].some(q => q.id === i)); if (G.daily) mark(); keep();
+    G.state = 'result'; document.body.dataset.g = 'result'; K.hush(); G.total += pts; const r = { p, d, pts, at: pin && pin.at }; G.done.push(r); if (!store.seen.includes(p.id)) store.seen.push(p.id); if (!G.daily && open(p.area).every(q => store.seen.includes(q.id))) store.seen = store.seen.filter(i => !list[p.area].some(q => q.id === i)); if (G.daily) mark(); keep();
     G.fresh = false; G.pins = [{ at: r.at, to: p, t: 0, wait: .7 }]; grow(false); $('gmap').classList.add('full'); $('ginfo').hidden = false; [$('gname').textContent, $('gwhere').textContent] = called(p); $('gfar').textContent = d === null ? 'Czas minął, a pinezki nie było.' : 'Pudło o ' + dist(d); if (d !== null && d <= a.free) $('gfar').textContent = 'W punkt! ' + dist(d).replace(/^./, c => c.toUpperCase()) + ' od środka.'; $('gsee').textContent = 'Obejrzyj miasto'; $('gnext').textContent = G.round + 1 < ROUNDS ? 'Następna runda' : 'Zobacz wynik';
     const room = () => [Math.min(200, size[0] * .3), Math.min(size[1] * .8, $('ginfo').offsetHeight + $('ghud').offsetHeight + 90)]; G.after = () => { show(r.at ? [r.at, [p.lon, p.lat]] : [[p.lon - 3, p.lat - 2], [p.lon + 3, p.lat + 2]], room()); t.y += ($('ginfo').offsetHeight - $('ghud').offsetHeight - 20) / 2 / t.z; }; G.after();
     count($('gpts'), pts, ' pkt', () => { $('gp').textContent = num(G ? G.total : 0) + ' pkt'; note(pts > 4000 ? [523, 659, 784, 1047] : pts > 1500 ? [440, 554, 659] : [294, 220], .09); }); $('gbar').style.width = '0'; setTimeout(() => $('gbar').style.width = pts / 50 + '%', 60);
@@ -128,8 +131,8 @@ function makeGame(K) {
   function follow() { if (!G) return; if (G.state === 'sum') return; if (G.round + 1 >= ROUNDS) return summary(); G.round++; round().then(() => { if (G && next && next.bad) G.round--; }); }
   const GRADES = [[24000, 'Nawigator satelity'], [20000, 'Pilot liniowy'], [15000, 'Kierowca autokaru'], [10000, 'Turysta z mapą'], [5000, 'Turysta bez mapy'], [0, 'Zgubiony bagaż']];
   function summary() {
-    const g = G, key = set.area + set.time, record = !g.daily && g.total > (store.best[key] || 0); if (record) { store.best[key] = g.total; keep(); } g.state = 'sum'; $('gday').hidden = $('gnew').hidden = !g.daily; $('gagain').textContent = g.daily ? 'Zagraj w zwykłą grę' : 'Jeszcze raz'; $('gshare').textContent = canShare ? 'Wyślij wynik' : 'Kopiuj wynik'; $('gsum').classList.toggle('daily', !!g.daily); document.body.dataset.g = 'sum'; $('ginfo').hidden = true; $('gsum').hidden = false; $('gmap').classList.remove('away'); $('gmap').classList.add('full');
-    $('gst').textContent = GRADES.find(q => g.total >= q[0])[1]; if (g.daily) board(); $('grec').textContent = g.daily ? 'Daily, ' + g.date : `${AREA[set.area].t}, ${TIMES.find(q => q[0] === set.time)[1].toLowerCase()}. ` + (record ? 'Nowy rekord!' : `Rekord: ${num(store.best[key] || 0)} pkt`); count($('gsp'), g.total, ' z ' + num(ROUNDS * 5000), () => record && note([523, 659, 784, 1047, 1319], .1));
+    const g = G, key = set.area + set.time, record = !g.daily && g.total > (store.best[key] || 0); if (record) { store.best[key] = g.total; keep(); } g.state = 'sum'; $('gday').hidden = $('gnew').hidden = !g.live; $('gagain').textContent = again(); $('gshare').textContent = canShare ? 'Wyślij wynik' : 'Kopiuj wynik'; $('gsum').classList.toggle('daily', !!g.daily); document.body.dataset.g = 'sum'; $('ginfo').hidden = true; $('gsum').hidden = false; $('gmap').classList.remove('away'); $('gmap').classList.add('full');
+    $('gst').textContent = GRADES.find(q => g.total >= q[0])[1]; if (g.live) board(); $('grec').textContent = g.daily ? (g.live ? 'Daily, ' : 'Archiwum, ') + g.date : `${AREA[set.area].t}, ${TIMES.find(q => q[0] === set.time)[1].toLowerCase()}. ` + (record ? 'Nowy rekord!' : `Rekord: ${num(store.best[key] || 0)} pkt`); count($('gsp'), g.total, ' z ' + num(ROUNDS * 5000), () => record && note([523, 659, 784, 1047, 1319], .1));
     $('grows').replaceChildren(...g.done.map(r => { const e = document.createElement('div'), a = document.createElement('span'), b = document.createElement('small'), c = document.createElement('b'); a.textContent = called(r.p)[0]; b.textContent = r.d === null ? 'bez pinezki' : dist(r.d); c.textContent = num(r.pts); e.append(a, b, c); return e; }));
     if (!g.daily) ahead(); g.pins = g.done.map((r, i) => ({ at: r.at, to: r.p, t: 0, wait: .3 + i * .35 })); g.after = () => { const side = size[0] > 800; show(g.done.flatMap(r => [[r.p.lon, r.p.lat], ...(r.at ? [r.at] : [])]), side ? [640, 170] : [60, Math.min(size[1] * .85, $('gsum').offsetHeight + 130)]); if (side) t.x -= 235 / t.z; else t.y += ($('gsum').offsetHeight - 70) / 2 / t.z; }; g.after();
   }
@@ -147,22 +150,31 @@ function makeGame(K) {
   const today = () => { const n = new Date(), a = list.daily.first.split('-').map(Number); return Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(a[0], a[1] - 1, a[2])) / DAY) + 1; }; // the first day is number 1
   const dateOf = n => { const a = list.daily.first.split('-').map(Number); return new Date(a[0], a[1] - 1, a[2] + n - 1).toLocaleDateString('pl', { day: 'numeric', month: 'long' }); };
   const placesOf = n => { const l = list.daily.days, all = [...list.world, ...list.poland]; return l[((n - 1) % l.length + l.length) % l.length].split(' ').map(i => all.find(p => p.id === i)); };
-  const played = () => store.daily.day === today() ? store.daily.done || [] : [];
+  const past = store.daily.past = store.daily.past || {}; if (store.daily.day && store.daily.done) { past[store.daily.day] = store.daily.done; delete store.daily.day; delete store.daily.done; }
+  const played = (n = today()) => past[n] || [], total = o => o.reduce((a, r) => a + r.pts, 0);
   // the day is written down after every round, so a closed window loses nothing
-  function mark() { const s = store.daily; if (s.day !== G.daily) { s.day = G.daily; s.done = []; } s.done = G.done.map(r => ({ d: r.d, pts: r.pts, at: r.at })); if (s.done.length < ROUNDS) return; s.row = s.last === G.daily - 1 ? (s.row || 0) + 1 : 1; s.last = G.daily; s.days = (s.days || 0) + 1; s.sum = (s.sum || 0) + G.total; s.top = Math.max(s.top || 0, G.total); }
+  function mark() { const s = store.daily; past[G.daily] = G.done.map(r => ({ d: r.d && Math.round(r.d * 10) / 10, pts: r.pts, at: r.at && r.at.map(v => Math.round(v * 1e3) / 1e3) })); if (G.done.length < ROUNDS || !G.live) return; s.row = s.last === G.daily - 1 ? (s.row || 0) + 1 : 1; s.last = G.daily; s.days = (s.days || 0) + 1; s.sum = (s.sum || 0) + G.total; s.top = Math.max(s.top || 0, G.total); }
   function board() { const s = store.daily; $('gday').innerHTML = [['Dni z rzędu', s.row], ['Zagrane dni', s.days], ['Średnia', Math.round(s.sum / s.days)], ['Najlepszy', s.top]].map(([a, b]) => `<div><b>${num(b || 0)}</b><small>${a}</small></div>`).join(''); left(); }
-  let leftT = 0; function left() { clearTimeout(leftT); if (!G || !G.daily || G.state !== 'sum') return; const n = new Date(), s = Math.max(0, (new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 1000 | 0), two = v => String(v).padStart(2, '0'); $('gnew').textContent = G.daily !== today() ? 'Dzisiejsza gra się skończyła. Zagraj w nową.' : `Nowe miejsca za ${s / 3600 | 0}:${two(s / 60 % 60 | 0)}:${two(s % 60)}`; leftT = setTimeout(left, 1000); }
-  async function daily() {
-    const b = $('goDaily'); if (b.disabled) return; b.disabled = true; const label = $('dsub').textContent; $('dsub').textContent = 'Szukam miejsca...';
+  let leftT = 0; function left() { clearTimeout(leftT); if (!G || !G.live || G.state !== 'sum') return; const n = new Date(), s = Math.max(0, (new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 1000 | 0), two = v => String(v).padStart(2, '0'); $('gnew').textContent = G.daily !== today() ? 'Dzisiejsza gra się skończyła. Zagraj w nową.' : `Nowe miejsca za ${s / 3600 | 0}:${two(s / 60 % 60 | 0)}:${two(s % 60)}`; leftT = setTimeout(left, 1000); }
+  async function daily(day) { // today, or a day from the archive
+    const b = $('goDaily'); if (b.disabled) return; b.disabled = true; if (day) K.toast('Szukam miejsca...', 20000); else $('dsub').textContent = 'Szukam miejsca...';
     try {
-      await Promise.all([atlas(), roster()]); const n = today(), places = placesOf(n), old = played(), done = old.map((r, i) => ({ ...r, p: places[i] })), extra = { daily: n, date: dateOf(n), done, total: done.reduce((a, r) => a + r.pts, 0), round: Math.min(done.length, ROUNDS - 1) };
-      if (done.length >= ROUNDS) { if (G) leave(G.city); next = null; G = { places, pins: [], city: null, ...extra }; G.state = 'sum'; document.body.dataset.g = 'sum'; return K.go('game', () => { size = [cv.clientWidth, cv.clientHeight]; $('gr').textContent = ''; summary(); }); }
-      const first = plans.daily && plans.daily.p === places[extra.round] && !plans.daily.bad ? plans.daily : prepare(places[extra.round]); plans.daily = null; await first.wait; if (first.bad) throw first.bad; begin({ places, first }, extra);
-    } catch (e) { K.toast(e.message || 'Nie udało się zacząć gry. Sprawdź internet.'); } finally { b.disabled = false; $('dsub').textContent = label; }
+      await Promise.all([atlas(), roster()]); const n = day || today(), places = placesOf(n), old = played(n), done = old.map((r, i) => ({ ...r, p: places[i] })), extra = { live: n === today(), daily: n, date: dateOf(n), done, total: done.reduce((a, r) => a + r.pts, 0), round: Math.min(done.length, ROUNDS - 1) };
+      if (done.length >= ROUNDS) { if (G) leave(G.city); next = null; G = { places, pins: [], city: null, ...extra }; G.state = 'sum'; document.body.dataset.g = 'sum'; return K.hush(), K.go('game', () => { size = [cv.clientWidth, cv.clientHeight]; $('gr').textContent = ''; summary(); }); }
+      const first = !day && plans.daily && plans.daily.p === places[extra.round] && !plans.daily.bad ? plans.daily : prepare(places[extra.round]); if (!day) plans.daily = null; await first.wait; if (first.bad) throw first.bad; if (day) K.hush(); begin({ places, first }, extra);
+    } catch (e) { K.toast(e.message || 'Nie udało się zacząć gry. Sprawdź internet.'); } finally { b.disabled = false; tell(); }
   }
+  /* ---------- the archive: every day so far ---------- */
+  async function archive() {
+    try { await roster(); } catch { return K.toast('Nie udało się zacząć gry. Sprawdź internet.'); }
+    const days = []; for (let n = today() - 1; n > 0; n--) days.push(n);
+    $('adays').replaceChildren(...days.map(n => { const o = played(n), b = document.createElement('button'), t = document.createElement('span'), s = document.createElement('small'), full = o.length >= ROUNDS; t.textContent = '#' + n + ' '; t.append(Object.assign(document.createElement('i'), { textContent: dateOf(n) })); s.textContent = full ? num(total(o)) + ' pkt' : o.length ? `Zagrane ${o.length} z 5` : 'Zagraj'; b.className = full ? 'done' : o.length ? 'half' : ''; b.append(t, s); b.onclick = () => daily(n); return b; }));
+    $('aempty').hidden = !!days.length; K.go('arch');
+  }
+  $('goArch').onclick = archive;
   // the button on the first screen tells what is left of the day
-  async function tell() { try { await roster(); } catch { return; } const o = played(), n = o.length; $('dnum').textContent = '#' + today(); $('dsub').textContent = n >= ROUNDS ? 'Dzisiejszy wynik: ' + num(o.reduce((a, r) => a + r.pts, 0)) + ' pkt' : n ? `Zagrane ${n} z 5` : '5 miejsc na dziś, te same dla wszystkich'; }
-  $('goDaily').onclick = daily; $('goDaily').onpointerenter = async () => { try { atlas(); await roster(); if (played().length < ROUNDS && !plans.daily) plans.daily = prepare(placesOf(today())[played().length]); } catch {} }; tell();
+  async function tell() { try { await roster(); } catch { return; } const o = played(), n = o.length; $('dnum').textContent = '#' + today(); $('dsub').textContent = n >= ROUNDS ? 'Dzisiejszy wynik: ' + num(total(o)) + ' pkt' : n ? `Zagrane ${n} z 5` : '5 miejsc na dziś, te same dla wszystkich'; }
+  $('goDaily').onclick = () => daily(); $('goDaily').onpointerenter = async () => { try { atlas(); await roster(); if (played().length < ROUNDS && !plans.daily) plans.daily = prepare(placesOf(today())[played().length]); } catch {} }; tell();
   $('goGame').onclick = () => { setup(); ahead(); K.go('setup'); };
   addEventListener('keydown', e => { if (!G || K.screen() !== 'game' || e.target.closest('button,dialog')) return; if (e.key === 'Enter' && G.state === 'guess' && pin && document.activeElement !== cv) guess(); else if ((e.key === 'Enter' || e.key === ' ') && G.state === 'result') { e.preventDefault(); if (!$('gnext').disabled) follow(); } else if (e.key === 'Escape' && G.state === 'guess') grow(false); });
   let beep = 0;

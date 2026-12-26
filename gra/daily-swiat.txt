@@ -1,0 +1,207 @@
+# places that appear in Daily first: id|lat|lon|nazwa|gdzie|flagi|name|where
+defense|48.8920|2.2380|Paryż|La Défense||Paris|La Défense
+montmartre|48.8860|2.3430|Paryż|Montmartre||Paris|Montmartre
+wersal|48.8050|2.1170|Wersal|Francja, pałac i miasto|t|Versailles|France, the palace and the town
+citylondyn|51.5130|-0.0850|Londyn|City i Tower|L|London|the City and the Tower
+canarywharf|51.5050|-0.0190|Londyn|Canary Wharf|L|London|Canary Wharf
+trastevere|41.8890|12.4700|Rzym|Zatybrze|t|Rome|Trastevere
+eur|41.8330|12.4700|Rzym|dzielnica EUR|t|Rome|the EUR district
+barceloneta|41.3790|2.1880|Barcelona|Barceloneta i Barri Gòtic|t|Barcelona|Barceloneta and Barri Gòtic
+castellana|40.4730|-3.6880|Madryt|cztery wieże|t|Madrid|the four towers
+belem|38.6960|-9.2050|Lizbona|Belém|t|Lisbon|Belém
+alexanderplatz|52.5210|13.4130|Berlin|Alexanderplatz||Berlin|Alexanderplatz
+potsdam|52.4000|13.0550|Poczdam|Niemcy, śródmieście i park|t|Potsdam|Germany, centre and park
+hafencity|53.5510|9.9930|Hamburg|ratusz i Alster||Hamburg|the town hall and the Alster
+karlsruhe|49.0120|8.4040|Karlsruhe|Niemcy, miasto jak wachlarz|t|Karlsruhe|Germany, a city like a fan
+mannheim|49.4870|8.4660|Mannheim|Niemcy, miasto w kwadratach|t|Mannheim|Germany, a city in squares
+heidelberg|49.4110|8.7080|Heidelberg|Niemcy, stare miasto i zamek|t|Heidelberg|Germany, the old town and the castle
+rothenburg|49.3770|10.1790|Rothenburg|Niemcy, miasteczko w murach|t|Rothenburg|Germany, a walled town
+lubeka|53.8670|10.6860|Lubeka|Niemcy, stare miasto na wyspie|t|Lübeck|Germany, old town on an island
+brema|53.0750|8.8070|Brema|Niemcy, starówka nad Wezerą|t|Bremen|Germany, old town on the Weser
+stuttgart|48.7780|9.1800|Stuttgart|Niemcy, w kotlinie|t|Stuttgart|Germany, in the basin
+nordlingen|48.8510|10.4880|Nördlingen|Niemcy, miasto w kraterze|t|Nördlingen|Germany, a town in a crater
+graz|47.0710|15.4390|Graz|Austria, wzgórze zamkowe|t|Graz|Austria, the castle hill
+innsbruck|47.2680|11.3930|Innsbruck|Austria, nad Innem|t|Innsbruck|Austria, on the Inn
+donaucity|48.2330|16.4130|Wiedeń|Donau City|t|Vienna|Donau City
+lucerna|47.0520|8.3070|Lucerna|Szwajcaria, nad jeziorem|t|Lucerne|Switzerland, by the lake
+bazylea|47.5570|7.5920|Bazylea|Szwajcaria, w zakolu Renu|t|Basel|Switzerland, in a bend of the Rhine
+zermatt|46.0210|7.7480|Zermatt|Szwajcaria, pod Matterhornem||Zermatt|Switzerland, below the Matterhorn
+lugano|46.0040|8.9510|Lugano|Szwajcaria, nad jeziorem|t|Lugano|Switzerland, by the lake
+vaduz|47.1410|9.5210|Vaduz|Liechtenstein|t|Vaduz|Liechtenstein
+sanmarino|43.9360|12.4470|San Marino|na górze Titano|t|San Marino|on Mount Titano
+andora|42.5070|1.5210|Andora|w dolinie Pirenejów||Andorra la Vella|in a valley of the Pyrenees
+gibraltar|36.1350|-5.3500|Gibraltar|Skała|t|Gibraltar|the Rock
+carcassonne|43.2070|2.3580|Carcassonne|Francja, twierdza|t|Carcassonne|France, the fortress
+awinion|43.9500|4.8060|Awinion|Francja, miasto papieży|t|Avignon|France, the city of popes
+saintmalo|48.6480|-2.0190|Saint-Malo|Francja, miasto korsarzy||Saint-Malo|France, the corsair city
+tuluza|43.6040|1.4430|Tuluza|Francja, różowe miasto|t|Toulouse|France, the pink city
+lehavre|49.4930|0.1070|Hawr|Francja, miasto z betonu||Le Havre|France, a city of concrete
+lille|50.6370|3.0630|Lille|Francja, Grand Place|t|Lille|France, Grand Place
+ajaccio|41.9200|8.7380|Ajaccio|Francja, Korsyka|t|Ajaccio|France, Corsica
+gandawa|51.0540|3.7250|Gandawa|Belgia, stare miasto|t|Ghent|Belgium, old town
+utrecht|52.0910|5.1210|Utrecht|Holandia, kanały i katedra|t|Utrecht|Netherlands, canals and the cathedral
+naarden|52.2960|5.1620|Naarden|Holandia, twierdza-gwiazda|t|Naarden|Netherlands, a star fortress
+bourtange|53.0070|7.1920|Bourtange|Holandia, twierdza w polu|t|Bourtange|Netherlands, a fortress in the fields
+granada|37.1770|-3.5900|Grenada|Hiszpania, Alhambra|t|Granada|Spain, the Alhambra
+kordoba|37.8790|-4.7790|Kordoba|Hiszpania, meczet-katedra|tw|Córdoba|Spain, the mosque-cathedral
+toledo|39.8580|-4.0240|Toledo|Hiszpania, w pętli Tagu|t|Toledo|Spain, in a loop of the Tagus
+kadyks|36.5300|-6.2970|Kadyks|Hiszpania, miasto na cyplu|tPw|Cádiz|Spain, a city on a spit
+benidorm|38.5400|-0.1250|Benidorm|Hiszpania, wieżowce przy plaży|P|Benidorm|Spain, towers by the beach
+malaga|36.7190|-4.4180|Malaga|Hiszpania, port i zamek|tP|Málaga|Spain, the port and the castle
+palmamajorka|39.5700|2.6490|Palma|Hiszpania, Majorka|tP|Palma|Spain, Mallorca
+sansebastian|43.3190|-1.9840|San Sebastián|Hiszpania, zatoka La Concha|t|San Sebastián|Spain, La Concha bay
+funchal|32.6480|-16.9090|Funchal|Portugalia, Madera|tP|Funchal|Portugal, Madeira
+coimbra|40.2080|-8.4250|Coimbra|Portugalia, uniwersytet na wzgórzu|t|Coimbra|Portugal, the university on the hill
+siena|43.3180|11.3310|Siena|Włochy, Piazza del Campo|t|Siena|Italy, Piazza del Campo
+lukka|43.8430|10.5050|Lukka|Włochy, miasto w murach|t|Lucca|Italy, the walled city
+matera|40.6660|16.6110|Matera|Włochy, miasto w skale|t|Matera|Italy, the city in the rock
+triest|45.6500|13.7690|Triest|Włochy, nad Adriatykiem|t|Trieste|Italy, on the Adriatic
+bari|41.1280|16.8690|Bari|Włochy, stare miasto i port|t|Bari|Italy, the old town and the port
+katania|37.5030|15.0870|Katania|Włochy, pod Etną|t|Catania|Italy, below Etna
+syrakuzy|37.0610|15.2930|Syrakuzy|Włochy, wyspa Ortigia|t|Syracuse|Italy, the island of Ortygia
+rawenna|44.4170|12.1990|Rawenna|Włochy, miasto mozaik|t|Ravenna|Italy, the city of mosaics
+zadar|44.1150|15.2250|Zadar|Chorwacja, półwysep|t|Zadar|Croatia, the peninsula
+rovinj|45.0820|13.6330|Rovinj|Chorwacja, Istria|t|Rovinj|Croatia, Istria
+korcula|42.9610|17.1350|Korčula|Chorwacja, miasto na cyplu|t|Korčula|Croatia, a town on a headland
+kotor|42.4250|18.7710|Kotor|Czarnogóra, pod górą|t|Kotor|Montenegro, below the mountain
+mostar|43.3370|17.8150|Mostar|Bośnia i Hercegowina, Stary Most|t|Mostar|Bosnia and Herzegovina, the Old Bridge
+tirana|41.3280|19.8190|Tirana|Albania, plac Skanderbega|t|Tirana|Albania, Skanderbeg Square
+skopje|41.9970|21.4310|Skopje|Macedonia Północna, nad Wardarem|t|Skopje|North Macedonia, on the Vardar
+prisztina|42.6620|21.1640|Prisztina|Kosowo, centrum|t|Pristina|Kosovo, centre
+nowysad|45.2540|19.8550|Nowy Sad|Serbia, twierdza nad Dunajem|t|Novi Sad|Serbia, the fortress on the Danube
+plowdiw|42.1450|24.7500|Płowdiw|Bułgaria, miasto na wzgórzach|t|Plovdiv|Bulgaria, a city on hills
+nesebyr|42.6590|27.7330|Nesebyr|Bułgaria, półwysep|t|Nesebar|Bulgaria, the peninsula
+braszow|45.6430|25.5890|Braszów|Rumunia, pod Tâmpą|t|Brașov|Romania, below Tâmpa
+sybin|45.7970|24.1520|Sybin|Rumunia, stare miasto|t|Sibiu|Romania, old town
+kiszyniow|47.0240|28.8330|Kiszyniów|Mołdawia, centrum|t|Chișinău|Moldova, centre
+koszyce|48.7200|21.2580|Koszyce|Słowacja, ulica Główna|t|Košice|Slovakia, Main Street
+brno|49.1940|16.6080|Brno|Czechy, Špilberk i katedra|t|Brno|Czechia, Špilberk and the cathedral
+ceskykrumlov|48.8110|14.3150|Český Krumlov|Czechy, w pętli Wełtawy|t|Český Krumlov|Czechia, in a loop of the Vltava
+karlowewary|50.2280|12.8830|Karlowe Wary|Czechy, uzdrowisko|t|Karlovy Vary|Czechia, the spa
+debreczyn|47.5310|21.6250|Debreczyn|Węgry, wielki kościół|t|Debrecen|Hungary, the Great Church
+rodos|36.4440|28.2260|Rodos|Grecja, miasto rycerzy|tD|Rhodes|Greece, the city of knights
+mykonos|37.4460|25.3270|Mykonos|Grecja, białe miasto|wD|Mykonos|Greece, the white town
+chania|35.5170|24.0180|Chania|Grecja, Kreta|t|Chania|Greece, Crete
+korfu|39.6240|19.9220|Korfu|Grecja, dwie twierdze|t|Corfu|Greece, the two fortresses
+larnaka|34.9130|33.6370|Larnaka|Cypr, promenada|DP|Larnaca|Cyprus, the promenade
+nikozja|35.1740|33.3630|Nikozja|Cypr, okrągłe mury|D|Nicosia|Cyprus, the round walls
+trondheim|63.4300|10.3950|Trondheim|Norwegia, zakole Nidelvy|t|Trondheim|Norway, a bend of the Nidelva
+tromso|69.6490|18.9560|Tromsø|Norwegia, za kołem podbiegunowym||Tromsø|Norway, above the Arctic Circle
+alesund|62.4720|6.1550|Ålesund|Norwegia, miasto na wyspach||Ålesund|Norway, a city on islands
+malmo|55.6090|12.9930|Malmö|Szwecja, stare miasto i port|t|Malmö|Sweden, the old town and the port
+visby|57.6400|18.2960|Visby|Szwecja, Gotlandia|t|Visby|Sweden, Gotland
+aarhus|56.1560|10.2130|Aarhus|Dania, port i centrum|t|Aarhus|Denmark, the port and the centre
+turku|60.4510|22.2670|Turku|Finlandia, nad Aurą||Turku|Finland, on the Aura
+kowno|54.8970|23.8900|Kowno|Litwa, u zbiegu rzek|t|Kaunas|Lithuania, where rivers meet
+nuuk|64.1770|-51.7390|Nuuk|Grenlandia||Nuuk|Greenland
+torshavn|62.0100|-6.7700|Tórshavn|Wyspy Owcze||Tórshavn|Faroe Islands
+york|53.9600|-1.0820|York|Anglia, katedra i mury|Lt|York|England, the minster and the walls
+cambridge|52.2050|0.1190|Cambridge|Anglia, kolegia nad rzeką|Lt|Cambridge|England, colleges on the river
+brighton|50.8220|-0.1370|Brighton|Anglia, molo i plaża|L|Brighton|England, the pier and the beach
+bristol|51.4510|-2.5970|Bristol|Anglia, port|L|Bristol|England, the harbour
+newcastle|54.9700|-1.6080|Newcastle|Anglia, mosty na Tyne|L|Newcastle|England, bridges on the Tyne
+belfast|54.6060|-5.9130|Belfast|Irlandia Północna, doki Titanica|L|Belfast|Northern Ireland, the Titanic docks
+cardiff|51.4790|-3.1810|Cardiff|Walia, zamek i stadion|L|Cardiff|Wales, the castle and the stadium
+galway|53.2710|-9.0550|Galway|Irlandia, nad zatoką|L|Galway|Ireland, on the bay
+kazan|55.7980|49.1080|Kazań|Rosja, kreml|t|Kazan|Russia, the kremlin
+moskwacity|55.7490|37.5380|Moskwa|Moskwa-City||Moscow|Moskva-City
+wladywostok|43.1160|131.8850|Władywostok|Rosja, Złoty Róg||Vladivostok|Russia, the Golden Horn
+pompeje|40.7500|14.4890|Pompeje|Włochy, ruiny miasta|t|Pompeii|Italy, the ruins of a city
+kapadocja|38.6430|34.8290|Göreme|Turcja, Kapadocja|D|Göreme|Turkey, Cappadocia
+antalya|36.8840|30.7060|Antalya|Turcja, stary port|t|Antalya|Turkey, the old harbour
+levent|41.0790|29.0110|Stambuł|wieżowce Levent|t|Istanbul|the towers of Levent
+batumi|41.6500|41.6380|Batumi|Gruzja, nad Morzem Czarnym||Batumi|Georgia, on the Black Sea
+hajfa|32.8150|34.9890|Hajfa|Izrael, ogrody bahaickie|D|Haifa|Israel, the Bahá'í Gardens
+petra|30.3230|35.4780|Wadi Musa|Jordania, przy Petrze|Db|Wadi Musa|Jordan, near Petra
+kuwejt|29.3770|47.9900|Kuwejt|centrum nad zatoką|DP|Kuwait City|centre on the bay
+maskat|23.6150|58.5930|Maskat|Oman, Mutrah|DPw|Muscat|Oman, Mutrah
+manama|26.2360|50.5750|Manama|Bahrajn, wieżowce nad zatoką|DP|Manama|Bahrain, towers on the bay
+marina|25.0800|55.1400|Dubaj|Dubai Marina|DP|Dubai|Dubai Marina
+luksor|25.7000|32.6390|Luksor|Egipt, świątynia nad Nilem|DPb|Luxor|Egypt, the temple on the Nile
+fez|34.0640|-4.9760|Fez|Maroko, medyna|Db|Fez|Morocco, the medina
+rabat|34.0250|-6.8330|Rabat|Maroko, kasba nad oceanem|w|Rabat|Morocco, the kasbah by the ocean
+taszkent|41.3110|69.2790|Taszkent|Uzbekistan, centrum|D|Tashkent|Uzbekistan, centre
+chiwa|41.3780|60.3600|Chiwa|Uzbekistan, miasto w murach|Db|Khiva|Uzbekistan, the walled city
+almaty|43.2590|76.9450|Ałmaty|Kazachstan, siatka ulic||Almaty|Kazakhstan, the street grid
+ulanbator|47.9180|106.9170|Ułan Bator|Mongolia, plac Suche Batora|D|Ulaanbaatar|Mongolia, Sükhbaatar Square
+bangalur|12.9760|77.5920|Bengaluru|Indie, Cubbon Park|LP|Bengaluru|India, Cubbon Park
+hajdarabad|17.3620|78.4740|Hajdarabad|Indie, Charminar|LP|Hyderabad|India, Charminar
+waranasi|25.3080|83.0080|Waranasi|Indie, nad Gangesem|LPb|Varanasi|India, on the Ganges
+amritsar|31.6200|74.8760|Amritsar|Indie, Złota Świątynia|LDb|Amritsar|India, the Golden Temple
+udajpur|24.5780|73.6830|Udajpur|Indie, pałace na jeziorach|LDw|Udaipur|India, palaces on the lakes
+czandigarh|30.7410|76.7820|Czandigarh|Indie, miasto Le Corbusiera|L|Chandigarh|India, Le Corbusier's city
+dhaka|23.7620|90.3790|Dhaka|Bangladesz, parlament|LP|Dhaka|Bangladesh, the parliament
+lahaur|31.5880|74.3130|Lahaur|Pakistan, fort i meczet|LDb|Lahore|Pakistan, the fort and the mosque
+islamabad|33.7290|73.0480|Islamabad|Pakistan, meczet Fajsala|L|Islamabad|Pakistan, Faisal Mosque
+male|4.1750|73.5090|Male|Malediwy, miasto-wyspa|LP|Malé|Maldives, an island city
+rangun|16.7980|96.1500|Rangun|Mjanma, pagoda Szwedagon|P|Yangon|Myanmar, Shwedagon Pagoda
+chiangmai|18.7880|98.9870|Chiang Mai|Tajlandia, miasto za fosą|LPt|Chiang Mai|Thailand, the moated city
+angkor|13.4120|103.8670|Angkor|Kambodża, Angkor Wat|P|Angkor|Cambodia, Angkor Wat
+hoian|15.8790|108.3300|Hội An|Wietnam, stare miasto|Pt|Hội An|Vietnam, old town
+hue|16.4690|107.5790|Huế|Wietnam, cytadela|Pt|Huế|Vietnam, the citadel
+georgetown|5.4180|100.3380|George Town|Malezja, wyspa Penang|LPt|George Town|Malaysia, Penang
+putrajaya|2.9310|101.6910|Putrajaya|Malezja, miasto rządu|LP|Putrajaya|Malaysia, the government city
+bandarseri|4.8900|114.9420|Bandar Seri Begawan|Brunei, meczet i wieś na palach|LP|Bandar Seri Begawan|Brunei, the mosque and the stilt village
+makati|14.5540|121.0240|Makati|Filipiny, wieżowce|P|Makati|Philippines, the towers
+hongkongkowloon|22.3030|114.1720|Hongkong|Koulun|LP|Hong Kong|Kowloon
+shenzhen|22.5400|114.0560|Shenzhen|Chiny, centrum|P|Shenzhen|China, centre
+chongqing|29.5600|106.5790|Chongqing|Chiny, u zbiegu rzek||Chongqing|China, where rivers meet
+suzhou|31.3190|120.6260|Suzhou|Chiny, ogrody i kanały|t|Suzhou|China, gardens and canals
+hangzhou|30.2520|120.1600|Hangzhou|Chiny, nad Jeziorem Zachodnim||Hangzhou|China, by West Lake
+harbin|45.7750|126.6180|Harbin|Chiny, nad Sungari||Harbin|China, on the Songhua
+lhasa|29.6550|91.1190|Lhasa|Tybet, pałac Potala|D|Lhasa|Tibet, the Potala Palace
+gangnam|37.4980|127.0280|Seul|Gangnam||Seoul|Gangnam
+pjongjang|39.0190|125.7530|Pjongjang|Korea Północna, plac Kim Ir Sena||Pyongyang|North Korea, Kim Il-sung Square
+shibuya|35.6600|139.7000|Tokio|Shibuya|L|Tokyo|Shibuya
+shinjuku|35.6910|139.6960|Tokio|Shinjuku|L|Tokyo|Shinjuku
+nara|34.6830|135.8360|Nara|Japonia, park i świątynie|L|Nara|Japan, the park and the temples
+nagasaki|32.7480|129.8730|Nagasaki|Japonia, zatoka|L|Nagasaki|Japan, the bay
+hakodate|41.7640|140.7130|Hakodate|Japonia, miasto na przesmyku|L|Hakodate|Japan, a city on an isthmus
+goldcoast|-28.0030|153.4290|Gold Coast|Australia, Surfers Paradise|LP|Gold Coast|Australia, Surfers Paradise
+hobart|-42.8830|147.3310|Hobart|Australia, Tasmania|L|Hobart|Australia, Tasmania
+christchurch|-43.5310|172.6370|Christchurch|Nowa Zelandia, centrum|L|Christchurch|New Zealand, centre
+queenstown|-45.0320|168.6620|Queenstown|Nowa Zelandia, nad jeziorem|L|Queenstown|New Zealand, by the lake
+centralpark|40.7760|-73.9690|Nowy Jork|Central Park||New York|Central Park
+brooklyn|40.7010|-73.9900|Nowy Jork|Brooklyn, DUMBO||New York|Brooklyn, DUMBO
+libertyisland|40.7060|-74.0110|Nowy Jork|dolny Manhattan||New York|Lower Manhattan
+goldengate|37.7930|-122.3990|San Francisco|Financial District||San Francisco|Financial District
+hollywood|34.1010|-118.3290|Los Angeles|Hollywood|DP|Los Angeles|Hollywood
+santamonica|34.0130|-118.4950|Santa Monica|USA, molo|DP|Santa Monica|USA, the pier
+savannah|32.0780|-81.0910|Savannah|USA, miasto placów||Savannah|USA, a city of squares
+charleston|32.7770|-79.9310|Charleston|USA, półwysep||Charleston|USA, the peninsula
+nashville|36.1630|-86.7780|Nashville|USA, Broadway||Nashville|USA, Broadway
+austin|30.2690|-97.7420|Austin|USA, Kapitol|D|Austin|USA, the Capitol
+sanantonio|29.4250|-98.4880|San Antonio|USA, River Walk|D|San Antonio|USA, the River Walk
+phoenix|33.4490|-112.0740|Phoenix|USA, Downtown|DP|Phoenix|USA, downtown
+minneapolis|44.9780|-93.2650|Minneapolis|USA, nad Missisipi||Minneapolis|USA, on the Mississippi
+cleveland|41.5010|-81.6940|Cleveland|USA, nad jeziorem Erie||Cleveland|USA, on Lake Erie
+cincinnati|39.1000|-84.5120|Cincinnati|USA, nad Ohio||Cincinnati|USA, on the Ohio
+indianapolis|39.7680|-86.1580|Indianapolis|USA, Monument Circle||Indianapolis|USA, Monument Circle
+madison|43.0750|-89.3840|Madison|USA, między jeziorami||Madison|USA, between the lakes
+anchorage|61.2170|-149.8900|Anchorage|USA, Alaska||Anchorage|USA, Alaska
+calgary|51.0470|-114.0660|Calgary|Kanada, centrum||Calgary|Canada, downtown
+halifax|44.6470|-63.5740|Halifax|Kanada, cytadela i port||Halifax|Canada, the citadel and the harbour
+niagara|43.0880|-79.0720|Niagara Falls|Kanada, wodospad||Niagara Falls|Canada, the falls
+cancun|21.1330|-86.7470|Cancún|Meksyk, strefa hoteli|P|Cancún|Mexico, the hotel zone
+guanajuato|21.0170|-101.2540|Guanajuato|Meksyk, kolorowe miasto|D|Guanajuato|Mexico, the colourful city
+antigua|14.5570|-90.7340|Antigua|Gwatemala, pod wulkanem|t|Antigua|Guatemala, below the volcano
+sanjuan|18.4660|-66.1100|San Juan|Portoryko, stare miasto|P|San Juan|Puerto Rico, old town
+willemstad|12.1070|-68.9340|Willemstad|Curaçao, dwa brzegi|P|Willemstad|Curaçao, two shores
+medellin|6.2520|-75.5680|Medellín|Kolumbia, w dolinie||Medellín|Colombia, in the valley
+caracas|10.5060|-66.9140|Caracas|Wenezuela, centrum|P|Caracas|Venezuela, centre
+lapaz|-16.4960|-68.1340|La Paz|Boliwia, w kotlinie|t|La Paz|Bolivia, in the basin
+asuncion|-25.2820|-57.6350|Asunción|Paragwaj, nad rzeką|P|Asunción|Paraguay, on the river
+kurytyba|-25.4300|-49.2700|Kurytyba|Brazylia, centrum||Curitiba|Brazil, centre
+recife|-8.0630|-34.8730|Recife|Brazylia, miasto na wyspach|P|Recife|Brazil, a city on islands
+ouropreto|-20.3850|-43.5030|Ouro Preto|Brazylia, miasto złota|t|Ouro Preto|Brazil, the city of gold
+riocentro|-22.9080|-43.1770|Rio de Janeiro|Centrum|P|Rio de Janeiro|Centro
+puertomadero|-34.6120|-58.3630|Buenos Aires|Puerto Madero||Buenos Aires|Puerto Madero
+ushuaia|-54.8060|-68.3050|Ushuaia|Argentyna, koniec świata||Ushuaia|Argentina, the end of the world
+abudza|9.0580|7.4900|Abudża|Nigeria, centrum|P|Abuja|Nigeria, centre
+kampala|0.3160|32.5810|Kampala|Uganda, centrum|LP|Kampala|Uganda, centre
+kigali|-1.9470|30.0610|Kigali|Rwanda, miasto na wzgórzach||Kigali|Rwanda, a city on hills
+windhuk|-22.5690|17.0850|Windhuk|Namibia, centrum|LD|Windhoek|Namibia, centre
+swakopmund|-22.6780|14.5270|Swakopmund|Namibia, między pustynią a oceanem|LD|Swakopmund|Namibia, between desert and ocean
+pretoria|-25.7430|28.2120|Pretoria|Republika Południowej Afryki, Union Buildings|LD|Pretoria|South Africa, Union Buildings
+portlouis|-20.1620|57.5010|Port Louis|Mauritius, port|LP|Port Louis|Mauritius, the harbour
+antananarywa|-18.9130|47.5310|Antananarywa|Madagaskar, miasto na wzgórzach|t|Antananarivo|Madagascar, a city on hills

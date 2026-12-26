@@ -36,8 +36,8 @@ And you can take the city home: it saves as a `.sc2` file, the format of SimCity
 You see a real city from above, without its name. Look at the coast, the shape of the streets, the roofs, the side of the
 road the cars use. Then drop a pin on the map. The closer, the more points.
 
-- **282 places**: 204 around the world and 78 in Poland
-- **Daily**: five places a day, the same for everybody, one try, a streak and a result to send to friends
+- **More than 600 places** around the world and in Poland
+- **Daily**: five new places a day, the same for everybody, one try, a streak and a result to send to friends. Missed days wait in the archive
 - **Your rules**: the world or Poland only, with or without a clock
 
 ![Six cities from the game: Shanghai, Salzburg, Kuala Lumpur, Venice, Valparaíso, Dubai](docs/cities.png)

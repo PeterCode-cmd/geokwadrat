@@ -1,0 +1,128 @@
+kazimierzkrk|50.0510|19.9450|Kraków|Kazimierz|t|Kraków|Kazimierz
+podgorze|50.0440|19.9540|Kraków|Podgórze|t|Kraków|Podgórze
+mokotow|52.2030|21.0240|Warszawa|Mokotów i Pole Mokotowskie||Warsaw|Mokotów
+zoliborz|52.2690|20.9830|Warszawa|Żoliborz i Cytadela||Warsaw|Żoliborz and the Citadel
+wolawaw|52.2330|20.9850|Warszawa|wieżowce na Woli||Warsaw|the towers of Wola
+ursynow|52.1500|21.0450|Warszawa|Ursynów||Warsaw|Ursynów
+muranow|52.2480|20.9930|Warszawa|Muranów||Warsaw|Muranów
+lazienki|52.2150|21.0330|Warszawa|Łazienki Królewskie||Warsaw|Łazienki Park
+pragapld|52.2430|21.0820|Warszawa|Grochów||Warsaw|Grochów
+lotniskobemowo|52.2540|20.9110|Warszawa|Bemowo||Warsaw|Bemowo
+jelitkowo|54.4100|18.6000|Gdańsk|Oliwa i Przymorze|t|Gdańsk|Oliwa and Przymorze
+wrzeszcz|54.3800|18.6050|Gdańsk|Wrzeszcz|t|Gdańsk|Wrzeszcz
+westerplatte|54.4050|18.6700|Gdańsk|Westerplatte i Nowy Port|t|Gdańsk|Westerplatte and the New Port
+stocznia|54.3650|18.6480|Gdańsk|stocznia|t|Gdańsk|the shipyard
+orlowo|54.4800|18.5630|Gdynia|Orłowo|t|Gdynia|Orłowo
+nadodrze|51.1200|17.0300|Wrocław|Nadodrze|t|Wrocław|Nadodrze
+halastulecia|51.1070|17.0770|Wrocław|Hala Stulecia|t|Wrocław|Centennial Hall
+jezyce|52.4130|16.9030|Poznań|Jeżyce|t|Poznań|Jeżyce
+malta|52.4040|16.9680|Poznań|Jezioro Maltańskie||Poznań|Lake Malta
+rataje|52.3870|16.9500|Poznań|Rataje||Poznań|Rataje
+ksiezymlyn|51.7530|19.4800|Łódź|Księży Młyn||Łódź|Księży Młyn
+baluty|51.7920|19.4580|Łódź|Bałuty||Łódź|Bałuty
+slonecznik|53.4480|14.5370|Szczecin|Jasne Błonia||Szczecin|Jasne Błonia
+walychrobrego|53.4290|14.5650|Szczecin|Wały Chrobrego|t|Szczecin|Chrobry Embankment
+fordon|53.1460|18.1660|Bydgoszcz|Fordon|t|Bydgoszcz|Fordon
+czubylublin|51.2330|22.5260|Lublin|osiedla LSM||Lublin|the LSM estates
+giszowiec|50.2220|19.0660|Katowice|Giszowiec|t|Katowice|Giszowiec
+chorzow|50.2970|18.9540|Chorzów|Rynek||Chorzów|Market Square
+stadionslaski|50.2880|18.9730|Chorzów|Stadion Śląski||Chorzów|the Silesian Stadium
+bytom|50.3480|18.9150|Bytom|Rynek||Bytom|Market Square
+zabrze|50.3060|18.7850|Zabrze|śródmieście||Zabrze|centre
+sosnowiec|50.2790|19.1280|Sosnowiec|centrum||Sosnowiec|centre
+dabrowagornicza|50.3230|19.1950|Dąbrowa Górnicza|centrum||Dąbrowa Górnicza|centre
+tychy|50.1160|18.9900|Tychy|miasto z planu||Tychy|a planned city
+rybnik|50.0950|18.5420|Rybnik|Rynek|t|Rybnik|Market Square
+tarnowskiegory|50.4450|18.8560|Tarnowskie Góry|Rynek|t|Tarnowskie Góry|Market Square
+raciborz|50.0920|18.2190|Racibórz|nad Odrą|t|Racibórz|on the Oder
+zywiec|49.6850|19.1930|Żywiec|Rynek i pałac|t|Żywiec|Market Square and the palace
+szczyrk|49.7170|19.0290|Szczyrk|w dolinie Żylicy|t|Szczyrk|in the Żylica valley
+ustron|49.7200|18.8110|Ustroń|piramidy uzdrowiska|t|Ustroń|the spa pyramids
+krynica|49.4210|20.9580|Krynica-Zdrój|deptak|t|Krynica-Zdrój|the promenade
+szczawnica|49.4260|20.4840|Szczawnica|w Pieninach|t|Szczawnica|in the Pieniny
+rabka|49.6090|19.9660|Rabka-Zdrój|uzdrowisko|t|Rabka-Zdrój|the spa
+nowytarg|49.4820|20.0320|Nowy Targ|Rynek|t|Nowy Targ|Market Square
+gorlice|49.6550|21.1600|Gorlice|Rynek|t|Gorlice|Market Square
+biecz|49.7360|21.2620|Biecz|miasteczko na wzgórzu|t|Biecz|a town on the hill
+bochnia|49.9690|20.4300|Bochnia|Rynek i kopalnia|t|Bochnia|Market Square and the mine
+wadowice|49.8830|19.4930|Wadowice|Rynek|t|Wadowice|Market Square
+niepolomice|50.0340|20.2170|Niepołomice|zamek|t|Niepołomice|the castle
+olkusz|50.2800|19.5640|Olkusz|Rynek|t|Olkusz|Market Square
+debica|50.0520|21.4120|Dębica|centrum||Dębica|centre
+mielec|50.2870|21.4240|Mielec|centrum||Mielec|centre
+stalowawola|50.5640|22.0560|Stalowa Wola|miasto COP||Stalowa Wola|an industrial town of the 1930s
+lancut|50.0680|22.2340|Łańcut|zamek|t|Łańcut|the castle
+lezajsk|50.2610|22.4190|Leżajsk|centrum|t|Leżajsk|centre
+ustrzyki|49.4300|22.5940|Ustrzyki Dolne|w Bieszczadach|t|Ustrzyki Dolne|in the Bieszczady
+lubaczow|50.1570|23.1230|Lubaczów|Rynek|t|Lubaczów|Market Square
+tomaszowlub|50.4480|23.4160|Tomaszów Lubelski|centrum|t|Tomaszów Lubelski|centre
+hrubieszow|50.8050|23.8920|Hrubieszów|w zakolu Huczwy|t|Hrubieszów|in a bend of the Huczwa
+bilgoraj|50.5410|22.7220|Biłgoraj|centrum|t|Biłgoraj|centre
+pulawy|51.4150|21.9670|Puławy|pałac Czartoryskich||Puławy|the Czartoryski Palace
+naleczow|51.2860|22.2140|Nałęczów|park zdrojowy|t|Nałęczów|the spa park
+deblin|51.5640|21.8480|Dęblin|twierdza||Dęblin|the fortress
+wlodawa|51.5490|23.5490|Włodawa|nad Bugiem|t|Włodawa|on the Bug
+bialowieza|52.7010|23.8650|Białowieża|w puszczy|t|Białowieża|in the primeval forest
+hajnowka|52.7430|23.5810|Hajnówka|centrum|t|Hajnówka|centre
+bielskpodlaski|52.7650|23.1870|Bielsk Podlaski|centrum|t|Bielsk Podlaski|centre
+tykocin|53.2060|22.7740|Tykocin|nad Narwią|t|Tykocin|on the Narew
+suprasl|53.2090|23.3380|Supraśl|monaster|t|Supraśl|the monastery
+grajewo|53.6470|22.4550|Grajewo|centrum||Grajewo|centre
+pisz|53.6280|21.8080|Pisz|nad jeziorem Roś|t|Pisz|by Lake Roś
+mragowo|53.8660|21.3050|Mrągowo|między jeziorami|t|Mrągowo|between the lakes
+ketrzyn|54.0770|21.3750|Kętrzyn|zamek|t|Kętrzyn|the castle
+lidzbark|54.1260|20.5800|Lidzbark Warmiński|zamek biskupów|t|Lidzbark Warmiński|the bishops' castle
+wegorzewo|54.2140|21.7390|Węgorzewo|nad Węgorapą|t|Węgorzewo|on the Węgorapa
+ilawa|53.5960|19.5650|Iława|nad Jeziorakiem|t|Iława|by Lake Jeziorak
+ostroda|53.6970|19.9660|Ostróda|nad Jeziorem Drwęckim|t|Ostróda|by Lake Drwęca
+kwidzyn|53.7350|18.9180|Kwidzyn|zamek z gdaniskiem|t|Kwidzyn|the castle with a dansker
+gniew|53.8350|18.8240|Gniew|zamek nad Wisłą|t|Gniew|the castle on the Vistula
+tczew|54.0920|18.7990|Tczew|mosty na Wiśle|t|Tczew|bridges on the Vistula
+starogard|53.9650|18.5300|Starogard Gdański|Rynek|t|Starogard Gdański|Market Square
+pelplin|53.9290|18.6980|Pelplin|katedra|t|Pelplin|the cathedral
+koscierzyna|54.1220|17.9800|Kościerzyna|Rynek|t|Kościerzyna|Market Square
+chojnice|53.6950|17.5570|Chojnice|Rynek|t|Chojnice|Market Square
+bytow|54.1700|17.4910|Bytów|zamek|t|Bytów|the castle
+lebork|54.5400|17.7500|Lębork|mury miejskie|t|Lębork|the town walls
+puck|54.7220|18.4090|Puck|nad zatoką|t|Puck|on the bay
+jastarnia|54.6980|18.6780|Jastarnia|na półwyspie|t|Jastarnia|on the peninsula
+wejherowo|54.6030|18.2350|Wejherowo|Rynek|t|Wejherowo|Market Square
+darlowo|54.4210|16.4110|Darłowo|zamek|t|Darłowo|the castle
+miedzyzdroje|53.9290|14.4510|Międzyzdroje|molo|t|Międzyzdroje|the pier
+kamienpomorski|53.9700|14.7770|Kamień Pomorski|katedra nad zalewem|t|Kamień Pomorski|the cathedral by the lagoon
+swidwin|53.7750|15.7760|Świdwin|centrum|t|Świdwin|centre
+szczecinek|53.7090|16.6990|Szczecinek|nad Trzesieckiem|t|Szczecinek|by Lake Trzesiecko
+pyrzyce|53.1460|14.8930|Pyrzyce|mury miejskie|t|Pyrzyce|the town walls
+walcz|53.2730|16.4700|Wałcz|między jeziorami|t|Wałcz|between the lakes
+pila|53.1510|16.7380|Piła|nad Gwdą||Piła|on the Gwda
+inowroclaw|52.7970|18.2580|Inowrocław|Rynek i solanki|t|Inowrocław|Market Square and the spa
+ciechocinek|52.8800|18.7850|Ciechocinek|tężnie|t|Ciechocinek|the graduation towers
+brodnica|53.2580|19.3990|Brodnica|w zakolu Drwęcy|t|Brodnica|in a bend of the Drwęca
+kornik|52.2440|17.0900|Kórnik|zamek|t|Kórnik|the castle
+srem|52.0890|17.0150|Śrem|nad Wartą|t|Śrem|on the Warta
+wrzesnia|52.3250|17.5650|Września|Rynek|t|Września|Market Square
+ostrowwlkp|51.6500|17.8060|Ostrów Wielkopolski|Rynek|t|Ostrów Wielkopolski|Market Square
+rawicz|51.6090|16.8580|Rawicz|planty zamiast murów|t|Rawicz|parks instead of walls
+glogow|51.6630|16.0870|Głogów|odbudowana starówka|t|Głogów|the rebuilt old town
+boleslawiec|51.2630|15.5650|Bolesławiec|Rynek|t|Bolesławiec|Market Square
+zgorzelec|51.1520|14.9960|Zgorzelec|miasto na granicy|t|Zgorzelec|the town on the border
+karpacz|50.7760|15.7560|Karpacz|pod Śnieżką|t|Karpacz|below Śnieżka
+szklarska|50.8260|15.5220|Szklarska Poręba|w Karkonoszach|t|Szklarska Poręba|in the Giant Mountains
+kudowa|50.4430|16.2430|Kudowa-Zdrój|park zdrojowy|t|Kudowa-Zdrój|the spa park
+ladek|50.3430|16.8790|Lądek-Zdrój|uzdrowisko|t|Lądek-Zdrój|the spa
+zabkowice|50.5890|16.8120|Ząbkowice Śląskie|Krzywa Wieża|t|Ząbkowice Śląskie|the Leaning Tower
+otmuchow|50.4660|17.1720|Otmuchów|między jeziorami|t|Otmuchów|between the lakes
+prudnik|50.3210|17.5790|Prudnik|Rynek|t|Prudnik|Market Square
+piotrkow|51.4060|19.6950|Piotrków Trybunalski|Rynek Trybunalski|t|Piotrków Trybunalski|Tribunal Square
+lowicz|52.1070|19.9430|Łowicz|dwa rynki|t|Łowicz|two market squares
+sieradz|51.5960|18.7310|Sieradz|Rynek|t|Sieradz|Market Square
+nieborow|52.0590|20.4440|Żyrardów|osada fabryczna||Żyrardów|the factory settlement
+modlin|52.4370|20.6850|Nowy Dwór Mazowiecki|Twierdza Modlin|t|Nowy Dwór Mazowiecki|Modlin Fortress
+pultusk|52.7040|21.0840|Pułtusk|najdłuższy rynek|t|Pułtusk|the longest market square
+ostroleka|53.0860|21.5750|Ostrołęka|nad Narwią||Ostrołęka|on the Narew
+ciechanow|52.8800|20.6200|Ciechanów|zamek i centrum|t|Ciechanów|the castle and the centre
+konstancin|52.0800|21.1180|Konstancin-Jeziorna|tężnie i wille|t|Konstancin-Jeziorna|villas and the spa
+skierniewice|51.9560|20.1470|Skierniewice|Rynek|t|Skierniewice|Market Square
+starachowice|51.0380|21.0700|Starachowice|centrum|t|Starachowice|centre
+busko|50.4600|20.7180|Busko-Zdrój|park zdrojowy|t|Busko-Zdrój|the spa park
+checiny|50.8000|20.4640|Chęciny|zamek na wzgórzu|t|Chęciny|the castle on the hill
