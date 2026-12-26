@@ -21,7 +21,8 @@ fn main() {
 
 fn make(place: (f64, f64), cache: &Path, out: &str) -> Result<String, String> {
     let radius = 1800.0;
-    let elements = overture::load_all(place, radius, cache)?;
+    // the first places came straight from OpenStreetMap, whose copies still lie in the cache; they know more
+    let elements = if osm::kept(place, radius, cache) { osm::load_all(place, radius, cache)? } else { overture::load_all(place, radius, cache)? };
     let all: Vec<&osm::Element> = elements.iter().collect();
     let ways: Vec<&osm::Element> = all.iter().copied().filter(|e| plan::way_class(e).is_some_and(|c| c > 0)).collect();
     let frame = Frame { center: place, angle: street_angle(&ways, place), scale: 19.53125 };

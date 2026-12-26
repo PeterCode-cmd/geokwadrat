@@ -1,5 +1,5 @@
 # id|lat|lon|nazwa|gdzie|flagi|name|where: L ruch lewostronny, D sucho, P palmy, t dachówka, w biało, b glina
-paryz|48.8705|2.3010|Paryż|Francja, Pola Elizejskie||Paris|France, Champs-Élysées
+paryz|48.8655|2.2965|Paryż|Francja, Pola Elizejskie||Paris|France, Champs-Élysées
 londyn|51.5055|-0.1215|Londyn|Wielka Brytania, Westminster|L|London|United Kingdom, Westminster
 rzym|41.8925|12.4850|Rzym|Włochy, Koloseum i Forum|t|Rome|Italy, the Colosseum and the Forum
 watykan|41.9035|12.4600|Watykan|Rzym, plac Świętego Piotra|t|Vatican|Rome, St. Peter's Square
@@ -47,7 +47,7 @@ singapur|1.2870|103.8560|Singapur|Marina Bay|LP|Singapore|Marina Bay
 hongkong|22.2830|114.1650|Hongkong|Chiny, Port Wiktorii|LP|Hong Kong|China, Victoria Harbour
 pekin|39.9130|116.3970|Pekin|Chiny, Zakazane Miasto|t|Beijing|China, the Forbidden City
 seul|37.5720|126.9830|Seul|Korea Południowa, pałace i centrum||Seoul|South Korea, palaces and the centre
-tokio|35.7120|139.7960|Tokio|Japonia, Asakusa|L|Tokyo|Japan, Asakusa
+tokio|35.7125|139.8030|Tokio|Japonia, Asakusa|L|Tokyo|Japan, Asakusa
 kioto|35.0050|135.7720|Kioto|Japonia, Gion|L|Kyoto|Japan, Gion
 osaka|34.6870|135.5260|Osaka|Japonia, zamek|L|Osaka|Japan, the castle
 sydney|-33.8570|151.2120|Sydney|Australia, opera i most|L|Sydney|Australia, the opera house and the bridge
@@ -175,7 +175,7 @@ denver|39.7430|-104.9890|Denver|USA, Civic Center|D|Denver|USA, Civic Center
 saltlake|40.7680|-111.8910|Salt Lake City|USA, Temple Square|D|Salt Lake City|USA, Temple Square
 losangeles|34.0520|-118.2480|Los Angeles|USA, Downtown|DP|Los Angeles|USA, downtown
 sandiego|32.7110|-117.1650|San Diego|USA, nad zatoką|DP|San Diego|USA, on the bay
-seattle|47.6090|-122.3380|Seattle|USA, nad zatoką Elliott||Seattle|USA, on Elliott Bay
+seattle|47.6150|-122.3430|Seattle|USA, nad zatoką Elliott||Seattle|USA, on Elliott Bay
 portland|45.5190|-122.6740|Portland|USA, nad Willamette||Portland|USA, on the Willamette
 toronto|43.6460|-79.3830|Toronto|Kanada, CN Tower||Toronto|Canada, CN Tower
 montreal|45.5030|-73.5610|Montreal|Kanada, stary port i centrum||Montreal|Canada, the old port and downtown

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lists the packed places for the game and the places of every day."""
-import datetime, json, pathlib, random, sys
+import datetime, json, pathlib, random, sys, zlib
 here, target = pathlib.Path(__file__).parent, pathlib.Path(sys.argv[1])
 
 out, fresh = {}, {}
@@ -49,5 +49,9 @@ for a in fresh:
     for p in out[a]:
         if p['id'] in fresh[a]:
             p['day'] = next((n + 1 for n, d in enumerate(days) if p['id'] in d), 10 ** 6)
+# browsers keep the pictures for a week: a changed picture needs a new address
+for a in ('world', 'poland'):
+    for p in out[a]:
+        p['v'] = f"{zlib.crc32((target / (p['id'] + '.webp')).read_bytes()):x}"
 out['daily'] = dict(first=FIRST.isoformat(), days=[' '.join(d) for d in days])
 (target / 'lista.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))

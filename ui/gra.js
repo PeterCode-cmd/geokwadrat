@@ -12,7 +12,7 @@ function makeGame(K) {
 
   /* ---------- the cities, made ahead of time in a thread of the game ---------- */
   let shop = null;
-  async function make(p) { shop = shop || K.workshop(); const d = K.tidy(p.id, await shop('place', { key: p.id, url: K.here('gra/' + p.id + '.webp'), look: p.look })), name = [p.name, p.nameEn || p.name].map(s => s.toLowerCase()); d.names = d.names.filter(s => !name.some(q => s[2].toLowerCase().includes(q))); d.look = p.look; d.name = p.name; return K.plan(d, 0, 0, 128, true, shop); }
+  async function make(p) { shop = shop || K.workshop(); const d = K.tidy(p.id, await shop('place', { key: p.id, url: K.here('gra/' + p.id + '.webp' + (p.v ? '?' + p.v : '')), look: p.look })), name = [p.name, p.nameEn || p.name].map(s => s.toLowerCase()); d.names = d.names.filter(s => !name.some(q => s[2].toLowerCase().includes(q))); d.look = p.look; d.name = p.name; return K.plan(d, 0, 0, 128, true, shop); }
   const leave = c => { if (c) { shop('drop', { key: c.d.key }).catch(() => {}); K.forget(c); } };
   // a promise that knows whether it is ready
   function prepare(p) { const o = { p, city: null, bad: null }; o.wait = make(p).then(c => { o.city = c; }, e => { o.bad = e; }); return o; }
@@ -27,7 +27,10 @@ function makeGame(K) {
     const d = await (await fetch('gra/mapa.json')).json(), rest = () => new Promise(r => setTimeout(r)), one = (l, k, c) => { const p = new Path2D(); l.forEach(r => trace(p, r, k, c)); return p; }, many = (l, k) => { const m = new Map(); for (const [a, r] of l) { const t = tint(a), p = m.get(t) || m.set(t, new Path2D()).get(t); r.forEach(q => trace(p, q, k, true)); } return [...m]; };
     const o = { towns: d.towns, cities: d.cities, order: [...d.lands].sort((a, b) => a[3] - b[3]), box: [mx(11.3), my(57.2), mx(26.7), my(46.8)] };
     o.far = [many(d.world.map(([a, r]) => [a, thin(r, 50, 5)]), 5), one(thin(d.lakes, 50, 5), 5, true), one([], 5)]; await rest();
-    o.mid = [many(d.world, 50)]; await rest(); o.mid.push(one(d.lakes, 50, true), one(d.rivers, 50)); await rest(); o.near = [many(d.near, 400), one(d.nearLakes, 400, true), one(d.nearRivers, 400)]; o.voiv = one(d.voiv, 400, true); land = o; drawn = ''; return o; })();
+    o.mid = [many(d.world, 50)]; await rest(); o.mid.push(one(d.lakes, 50, true), one(d.rivers, 50)); await rest(); o.near = [many(d.near, 400), one(d.nearLakes, 400, true), one(d.nearRivers, 400)]; o.voiv = one(d.voiv, 400, true); land = o; drawn = '';
+    // the smaller towns come after the map, so that the first round does not wait for them
+    fetch('gra/miasta.json').then(r => r.json()).then(l => { for (const q of l) { q.x = mx(q[0]); q.y = my(q[1]); } o.many = l; drawn = ''; }).catch(() => {});
+    return o; })();
   const cv = $('gm'), ctx = cv.getContext('2d'), low = document.createElement('canvas'), lg = low.getContext('2d');
   let v = { x: .5, y: .4, z: 400 }, t = { ...v }, size = [0, 0], drawn = '', pin = null, D = 1;
   const least = () => Math.max(size[0], size[1] * 1.25, 200), limit = q => { q.z = Math.max(least(), Math.min(3e5, q.z)); const w = size[0] / 2 / q.z, h = size[1] / 2 / q.z; q.x = Math.max(w, Math.min(1 - w, q.x)); q.y = Math.max(Math.min(.5, .1 + h), Math.min(Math.max(.5, .78 - h), q.y)); return q; };
@@ -46,9 +49,15 @@ function makeGame(K) {
   function names(b, c) {
     const en = LANG.now === 'en', level = Math.log2(b.z / 256), used = [], put = (lon, lat, text, px, color, dot) => { const x = (mx(lon) - b.x) * b.z + b.w / 2, y = (my(lat) - b.y) * b.z + b.h / 2; if (x < 0 || y < 0 || x > b.w || y > b.h) return; c.font = `${px}px "Jersey 15",monospace`; const w = c.measureText(text).width, X = dot ? x + 6 : x - w / 2, Y = y; if (used.some(u => X < u[2] + 6 && X + w + 6 > u[0] && Y - px / 2 < u[3] + 2 && Y + px / 2 + 2 > u[1])) return; used.push([dot ? x - 4 : X, Y - px / 2, X + w, Y + px / 2]); if (dot) { c.fillStyle = '#2b2140'; c.fillRect(Math.round(x) - 3, Math.round(y) - 3, 6, 6); c.fillStyle = '#fff8e7'; c.fillRect(Math.round(x) - 1.5, Math.round(y) - 1.5, 3, 3); } c.lineWidth = 3; c.strokeStyle = '#fff8e7cc'; c.lineJoin = 'round'; c.strokeText(text, X, Y); c.fillStyle = color; c.fillText(text, X, Y); };
     c.textBaseline = 'middle'; c.textAlign = 'left';
-    if (level < 6.3) for (const q of land.order) if (q[3] <= level + .9) put(q[0], q[1], en ? q[4] : q[2], q[3] <= 2 ? 19 : 16, '#7c3a4c', false);
-    if (level > 6.1) { let n = 0; for (const q of land.towns) { if (q[3] < 2.2e6 / 2 ** ((level - 5) * 1.7)) break; put(q[0], q[1], en && q[2] === 'Warszawa' ? 'Warsaw' : q[2], q[3] > 2e5 ? 18 : 16, '#2b2140', true); if (++n > 400) break; } }
-    if (level > 2.4) for (const q of land.cities) { if (q[3] > level + .4) break; if (level > 6.1 && q[5] === 'POL') continue; put(q[0], q[1], en ? q[6] : q[2], q[4] ? 18 : 16, '#2b2140', true); }
+    // the tiny countries give way to the cities once the map is close enough
+    const lands = big => { if (level < 6.3) for (const q of land.order) if (q[3] <= level + .9 && (level < 4 || q[3] <= 4 === big)) put(q[0], q[1], en ? q[4] : q[2], q[3] <= 2 ? 19 : 16, '#7c3a4c', false); };
+    lands(true);
+    if (level > 6.1) { let n = 0; for (const q of land.towns) { if (q[3] < 9e5 / 2 ** ((level - 5) * 1.9)) break; put(q[0], q[1], en && q[2] === 'Warszawa' ? 'Warsaw' : q[2], q[3] > 2e5 ? 18 : 16, '#2b2140', true); if (++n > 1500) break; } }
+    if (land.many) { // the bigger first; a small one only where there is room
+      const X = b.w / 2 / b.z, Y = b.h / 2 / b.z; let n = 0;
+      for (const q of land.many) { if (q[3] > level || level < 2.4) break; if (Math.abs(q.x - b.x) > X || Math.abs(q.y - b.y) > Y || level > 6.1 && q[5] === 'POL') continue; put(q[0], q[1], en && q[6] || q[2], q[4] ? 18 : q[3] > 5.6 && q[3] > level - 1 ? 14 : 16, '#2b2140', true); if (++n > 1500) break; }
+    } else if (level > 2.4) for (const q of land.cities) { if (q[3] > level + .4) break; if (level > 6.1 && q[5] === 'POL') continue; put(q[0], q[1], en ? q[6] : q[2], q[4] ? 18 : 16, '#2b2140', true); }
+    if (level >= 4) lands(false);
   }
   function refill() {
     const b = { x: v.x, y: v.y, z: v.z, w: Math.ceil(size[0] * 1.5), h: Math.ceil(size[1] * 1.5), D }, W = Math.round(b.w * D), H = Math.round(b.h * D); if (buf.width !== W || buf.height !== H) { buf.width = W; buf.height = H; }

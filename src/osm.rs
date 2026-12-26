@@ -162,10 +162,19 @@ pub fn load_part_while(center: Geo, radius: f64, part: usize, cache: &Path, want
     parse(&fetch(&format!("[out:json][timeout:170][bbox:{bounds}];({selection});out geom;"), &file, part, wanted)?)
 }
 
+/// Whether the answer of `load_all` is on the disk already.
+pub fn kept(center: Geo, radius: f64, cache: &Path) -> bool {
+    cache.join(format!("all_{}.json", around(center, radius).replace(',', "_"))).exists()
+}
+
+fn around(center: Geo, radius: f64) -> String {
+    let (dy, dx) = (radius / 111_250.0, radius / (111_320.0 * center.0.to_radians().cos()));
+    format!("{:.5},{:.5},{:.5},{:.5}", center.0 - dy, center.1 - dx, center.0 + dy, center.1 + dx)
+}
+
 /// All parts in one request, for a small area.
 pub fn load_all(center: Geo, radius: f64, cache: &Path) -> Result<Vec<Element>, String> {
-    let (dy, dx) = (radius / 111_250.0, radius / (111_320.0 * center.0.to_radians().cos()));
-    let bounds = format!("{:.5},{:.5},{:.5},{:.5}", center.0 - dy, center.1 - dx, center.0 + dy, center.1 + dx);
+    let bounds = around(center, radius);
     let selection: String = PARTS.iter().map(|(_, s)| format!("{s};")).collect::<String>().replace(";;", ";");
     std::fs::create_dir_all(cache).map_err(|e| format!("cannot create {}: {e}", cache.display()))?;
     let file = cache.join(format!("all_{}.json", bounds.replace(',', "_")));

@@ -17,6 +17,10 @@ position, with its real outline and height.
 
 ![Lower Manhattan being built: first the water and grass, then streets, trees and houses](docs/build.gif)
 
+Landmarks keep their shape: roofs with their true height and slope, domes, steel lattice, arcades.
+
+![The Eiffel Tower, the Colosseum, the Taj Mahal, the Sydney Opera House, the Gateway Arch and the Space Needle](docs/landmarks.png)
+
 Then play with the weather. Rain, storms, fog, snow, sunset, night, or the actual weather in that place right now.
 
 ![The same city in rain, in a storm, at sunset, at night and in snow](docs/weather.gif)
@@ -126,7 +130,7 @@ To rebuild the WebAssembly core: `rustup target add wasm32-unknown-unknown && ./
 - Buildings, streets, trees: © OpenStreetMap contributors, Overture Maps Foundation, [ODbL](https://www.openstreetmap.org/copyright). Some buildings: Microsoft, Google, Esri.
 - Heights: [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Weather: MET Norway, CC BY 4.0. Address search: Nominatim.
 - Aerial photos: USGS, GUGiK (Poland), PDOK (Netherlands), swisstopo, IGN (France), PNOA (Spain).
-- Map in the game: [Natural Earth](https://www.naturalearthdata.com). Polish towns: [GeoNames](https://www.geonames.org), CC BY 4.0.
+- Map in the game: [Natural Earth](https://www.naturalearthdata.com). Smaller towns: [GeoNames](https://www.geonames.org), CC BY 4.0.
 - Font: Jersey 15, SIL Open Font License. File format notes: [SC2k-docs](https://github.com/dfloer/SC2k-docs).
 
 The code is under the [MIT license](LICENSE). The packed places in `ui/gra` come from OpenStreetMap and Overture data and stay under the ODbL.

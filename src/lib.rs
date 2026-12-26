@@ -12,6 +12,7 @@ pub mod roads;
 pub mod sc2;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod server;
+pub mod sights;
 pub mod terrain;
 #[cfg(target_arch = "wasm32")]
 pub mod web;

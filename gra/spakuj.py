@@ -30,8 +30,8 @@ for source in sorted(source_dir.glob('*.json')):
     raw = json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode()
     n = math.ceil(math.sqrt(len(raw) / 3))
     one, two = io.BytesIO(), io.BytesIO()
-    Image.frombytes('RGB', (n, n), raw + b' ' * (3 * n * n - len(raw))).save(one, 'webp', lossless=True, quality=100, method=6, exact=True)
-    Image.open(source.with_suffix('.png')).convert('RGB').save(two, 'webp', lossless=True, quality=90, method=5)
+    Image.frombytes('RGB', (n, n), raw + b' ' * (3 * n * n - len(raw))).save(one, 'webp', lossless=True, quality=75, method=6, exact=True)
+    Image.open(source.with_suffix('.png')).convert('RGB').save(two, 'webp', lossless=True, quality=75, method=5)
     # both pictures in one file, one after the other
     (target / (source.stem + '.webp')).write_bytes(one.getvalue() + two.getvalue())
     print(source.stem, len(one.getvalue()) // 1024, len(two.getvalue()) // 1024, 'KB', flush=True)

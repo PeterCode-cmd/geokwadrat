@@ -23,7 +23,7 @@ let toastT; function toast(t, ms = 3800) { $('toast').textContent = t; $('toast'
 const shop = workshop(), here = f => new URL(f, document.baseURI).href;
 const tidy = (key, d) => Object.assign(d, { key, signs: d.names.map(s => [s[0] / FINE, s[1] / FINE, s[2]]) });
 async function load(id) { // the city of the first screen comes with the page
-  return data[id] = data[id] || tidy(id, await shop('place', { key: id, url: here('data/' + id + '.webp'), look: 't' }));
+  return data[id] = data[id] || tidy(id, await shop('place', { key: id, url: here('data/' + id + '.webp?11'), look: 't' }));
 }
 function paint(d, bytes) { d.px = bytes; d.map.getContext('2d').putImageData(chart(bytes), 0, 0); }
 const nap = ms => new Promise(r => setTimeout(r, ms));
@@ -50,9 +50,9 @@ function broken(t) { poll++; $('map').classList.add('loading'); $('lt').textCont
 /* ---------- a city from a square of the map ---------- */
 const KIND = { church: 'Kościół', school: 'Szkoła', hospital: 'Szpital', college: 'Uczelnia', museum: 'Muzeum', library: 'Biblioteka', police: 'Policja', fire: 'Straż pożarna', station: 'Stacja kolejowa', bus: 'Dworzec autobusowy', tower: 'Wieża ciśnień', mall: 'Galeria handlowa', stadium: 'Stadion', treat: 'Filtry i wodociągi' };
 const HOUSE = { R1low: 'Domek', R1: 'Kamienica', R2: 'Kamienica', R2t: 'Blok', R3: 'Wysoki blok', C1: 'Sklepy i usługi', C2: 'Pawilon', C2t: 'Biurowiec', C3: 'Duży budynek usługowy', C3t: 'Biurowiec', C3x: 'Wieżowiec', I1: 'Warsztat', I2: 'Magazyn', I3: 'Fabryka' };
-const KINDS = { R: 'Dom mieszkalny', C: 'Usługi i biura', I: 'Zakład lub magazyn', d: 'Dom', g: 'Garaż lub szopa', h: 'Świątynia' };
+const KINDS = { R: 'Dom mieszkalny', C: 'Usługi i biura', I: 'Zakład lub magazyn', d: 'Dom', g: 'Garaż lub szopa', h: 'Świątynia', m: 'Zabytek', a: 'Zabytek', p: 'Zabytek', x: 'Stalowa konstrukcja' };
 const LAND = { w: 'Woda', p: 'Park', F: 'Las', s: 'Boisko', S: 'Bieżnia', a: 'Ogródki działkowe', c: 'Cmentarz', y: 'Teren kolejowy', 1: 'Główna ulica', 2: 'Ulica', d: 'Główna ulica', 3: 'Ścieżka', k: 'Chodnik', T: 'Tory kolejowe', t: 'Tory tramwajowe', '.': 'Trawnik', g: 'Trawnik', P: 'Plac', I: 'Plac magazynowy', K: 'Parking', b: 'Plaża', u: 'Basen', f: 'Wodociągi' };
-const NUM = 17, HK = 'RCIdgh'; // a building in `num`: id k u v z h owner page ax ay w h x y kind height title
+const NUM = 17, HK = 'RCIdghmaxp'; // a building in `num`: id k u v z h owner page ax ay w h x y kind height title
 async function plan(d, x0, y0, n, anim, ask = shop, turns = 0, say) { // the city of a square, made in the workshop
   const fine = innerWidth > 760 && (d.hd || n * d.meters > 3500), snow = winter, c = await ask('city', { key: d.key, x0, y0, n, winter: snow, wide: fine ? 6144 : 4096, anim: anim && !calm.matches, frame: [W * .97, H - (d.hd ? 260 : 150) * D, W < H && !d.hd ? 1.6 : 1], turns }, [], say);
   c.d = d; c.turns = turns; c.args = [d, x0, y0, n, false, ask]; c.lift = lifter(turns ? c.relief : d.relief, d.tiles, c.x0, c.y0, c.low * 10, c.kh); c.P = (u, v) => [c.w / 2 + (u - v) * c.S, c.oy + (u + v) * c.S / 2 - c.lift(u, v)];
@@ -322,7 +322,7 @@ function inspect(px0, py0) { // what is under the pointer: the front building fi
   pick = hit; $('wt').textContent = hit.t; $('ws').textContent = hit.sub || ''; $('who').style.display = 'block'; note([660], .04);
 }
 function dialog({ title, text, img, go: label, act }) { $('dh').textContent = title; $('dt').textContent = text; $('di').hidden = !img; if (img) $('di').src = img; $('dc').textContent = label || 'Super'; $('d2').hidden = !act; $('dc').onclick = () => { $('dlg').close(); act && act(); }; $('dlg').showModal(); $('dlg').scrollTop = 0; }
-for (const b of document.querySelectorAll('[data-src]')) b.onclick = () => dialog({ title: 'Skąd są dane?', text: 'Budynki, ulice i drzewa: © współtwórcy OpenStreetMap, Overture Maps Foundation, licencja ODbL (openstreetmap.org/copyright, overturemaps.org). Część budynków spoza OpenStreetMap: Microsoft, Google, Esri.\nMapa świata: Natural Earth. Polskie miasta: GeoNames, CC BY 4.0.\nWysokość terenu: Mapzen Terrain Tiles.\nPogoda na teraz: MET Norway, CC BY 4.0.\nKolory części dachów ze zdjęć: IGN (Licence Ouverte 2.0), Instituto Geográfico Nacional de España (PNOA, CC BY 4.0), swisstopo, Beeldmateriaal Nederland / PDOK (CC BY 4.0), USGS.\nKolory, których nie ma na mapie ani na zdjęciu, są wymyślone.' , go: 'Jasne' });
+for (const b of document.querySelectorAll('[data-src]')) b.onclick = () => dialog({ title: 'Skąd są dane?', text: 'Budynki, ulice i drzewa: © współtwórcy OpenStreetMap, Overture Maps Foundation, licencja ODbL (openstreetmap.org/copyright, overturemaps.org). Część budynków spoza OpenStreetMap: Microsoft, Google, Esri.\nMapa świata: Natural Earth. Mniejsze miasta: GeoNames, CC BY 4.0.\nWysokość terenu: Mapzen Terrain Tiles.\nPogoda na teraz: MET Norway, CC BY 4.0.\nKolory części dachów ze zdjęć: IGN (Licence Ouverte 2.0), Instituto Geográfico Nacional de España (PNOA, CC BY 4.0), swisstopo, Beeldmateriaal Nederland / PDOK (CC BY 4.0), USGS.\nKolory, których nie ma na mapie ani na zdjęciu, są wymyślone.', go: 'Jasne' });
 $('d2').onclick = () => $('dlg').close();
 const tell = e => toast(e.message, 6000);
 $('save').onclick = async () => {
@@ -337,7 +337,8 @@ $('card').onclick = async () => { // a postcard of what the window shows
   k.fillStyle = '#2b2140'; k.textBaseline = 'alphabetic'; k.font = '84px "Jersey 15"'; k.fillText(T('Pozdrowienia z: ' + name), m, ch - 84, cw - 2 * m - 190); k.font = '34px "Jersey 15"'; k.fillText(T(num(city.houses) + ' budynków. Mapa: © współtwórcy OpenStreetMap, Overture Maps') + (cmp ? '. ' + city.d.real.credit.split('.')[0] : ''), m, ch - 38, cw - 2 * m - 190);
   k.fillStyle = '#e4523b'; k.fillRect(cw - m - 150, ch - 150, 150, 116); k.fillStyle = '#fff8e7'; k.fillRect(cw - m - 138, ch - 138, 126, 92); k.imageSmoothingEnabled = false; k.drawImage(balloon[0], cw - m - 102, ch - 136, 54, 84);
   note([784, 1047], .07); const img = c.toDataURL('image/png');
-  try { const b = await (await fetch(img)).blob(); await api('postcard', null, b); dialog({ title: 'Pocztówka gotowa', text: own ? 'Pocztówka jest w pobranych plikach.' : 'Jest w Obrazach, w folderze Kwadrat.', img }); } catch (e) { tell(e); } };
+  // nothing lands on the device before a clear yes: on phones a stray tap used to fill the gallery
+  dialog({ title: 'Pocztówka gotowa', text: '', img, go: 'Zapisz obrazek', act: async () => { try { await api('postcard', null, await (await fetch(img)).blob()); toast(own ? 'Pocztówka jest w pobranych plikach.' : 'Jest w Obrazach, w folderze Kwadrat.'); } catch (e) { tell(e); } } }); };
 let ac; const audio = () => sound ? ac = ac || new AudioContext() : null; function note(fs, len = .09) { if (!sound) return; try { ac = ac || new AudioContext(); fs.forEach((f, i) => { const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + i * len; o.type = 'square'; o.frequency.value = f; v.gain.setValueAtTime(.035, t); v.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + len); }); } catch {} }
 
 /* ---------- pointer and keys ---------- */

@@ -91,6 +91,7 @@ fn color(name: &str) -> Option<String> {
     let known = [
         ("white", "f2f0ea"), ("beige", "e2d2b0"), ("cream", "f0e6c8"), ("yellow", "ecc870"), ("red", "b8523c"), ("brown", "8c6446"), ("grey", "a8aab0"), ("gray", "a8aab0"),
         ("black", "3a3a44"), ("pink", "e0a89c"), ("green", "86a878"), ("blue", "7c9cc4"), ("orange", "dc8c50"), ("silver", "c4c8d0"), ("darkgrey", "6c6e78"), ("lightgrey", "ccced2"),
+        ("gold", "e4b440"), ("golden", "e4b440"), ("copper", "78988c"), ("darkgreen", "4c7c58"), ("lightblue", "a4c8e0"), ("darkblue", "4c6494"), ("darkred", "8c3c34"), ("maroon", "8c3c34"), ("tan", "d2b48c"), ("ivory", "f2ecd8"), ("turquoise", "58b8b0"),
     ];
     let name = name.trim().to_lowercase();
     if name.len() == 7 && name.starts_with('#') && name[1..].chars().all(|c| c.is_ascii_hexdigit()) {
@@ -130,6 +131,13 @@ fn street(e: &Element) -> Option<(f64, u8, u8)> {
 
 pub fn make(input: &Input) -> Model {
     let Input { elements, frame, from, tiles, pixels, .. } = *input;
+    // a few famous buildings are only outlines on the map
+    let made = crate::sights::sights(elements);
+    let with: Vec<&Element> = match &made {
+        Some((keep, new)) => elements.iter().zip(keep).filter(|(_, keep)| **keep).map(|(e, _)| *e).chain(new).collect(),
+        None => elements.to_vec(),
+    };
+    let elements = &with[..];
     let scale = pixels as f64 / tiles as f64;
     let meters = frame.scale;
     let local = |p: Geo| {
@@ -291,8 +299,14 @@ pub fn make(input: &Input) -> Model {
         let Some(outer) = rings.iter().max_by(|a, b| plan::area(a).total_cmp(&plan::area(b))) else { continue };
         let n = outer.len() as f64;
         let middle = (outer.iter().map(|p| p.0).sum::<f64>() / n, outer.iter().map(|p| p.1).sum::<f64>() / n);
-        let area = (2.0 * plan::area(outer) - rings.iter().map(|r| plan::area(r)).sum::<f64>()).max(0.0) * meters * meters;
-        if middle.0 < 0.0 || middle.1 < 0.0 || middle.0 >= edge || middle.1 >= edge || area < 8.0 {
+        // a ring inside the outer one is a yard; a ring beside it is another piece of the same building
+        let area = rings.iter().map(|r| {
+            let n = r.len() as f64;
+            let c = (r.iter().map(|p| p.0).sum::<f64>() / n, r.iter().map(|p| p.1).sum::<f64>() / n);
+            let yard = !std::ptr::eq(r, outer) && inside(std::slice::from_ref(outer), c);
+            if yard { -plan::area(r) } else { plan::area(r) }
+        }).sum::<f64>().max(0.0) * meters * meters;
+        if middle.0 < 0.0 || middle.1 < 0.0 || middle.0 >= edge || middle.1 >= edge || area < if part && number(e, "height").is_some_and(|h| h > 12.0) { 2.0 } else { 8.0 } {
             continue;
         }
         let bounds = rings.iter().flatten().fold([f64::MAX, f64::MAX, f64::MIN, f64::MIN], |b, p| [b[0].min(p.0), b[1].min(p.1), b[2].max(p.0), b[3].max(p.1)]);
@@ -300,18 +314,41 @@ pub fn make(input: &Input) -> Model {
     }
     // a building that consists of parts shows its parts
     let parts: Vec<&Shape> = shapes.iter().filter(|s| s.part).collect();
-    let hidden: Vec<bool> = shapes
-        .iter()
-        .map(|s| !s.part && parts.iter().filter(|p| s.holds(p.middle)).map(|p| p.area).sum::<f64>() > 0.5 * s.area)
-        .collect();
+    let mut hidden = Vec::new();
+    // outlines whose parts carry the building: without a height of their own they are only a plinth
+    let mut plinth = Vec::new();
+    for s in &shapes {
+        let mine: Vec<&&Shape> = if s.part { Vec::new() } else { parts.iter().filter(|p| s.holds(p.middle)).collect() };
+        let cover = mine.iter().map(|p| p.area).sum::<f64>() / s.area;
+        let top = mine.iter().filter_map(|p| number(p.e, "height")).fold(0.0, f64::max);
+        let whole = number(s.e, "height");
+        hidden.push(cover > 0.5 || mine.len() >= 4 && cover > 0.12 && whole.is_some_and(|h| top > 0.8 * h));
+        plinth.push(mine.len() >= 3 && whole.is_none());
+    }
     let mut titles: Vec<String> = vec![String::new()];
     let mut buildings: Vec<Value> = Vec::new();
     let mut covered = 0.0;
-    for (s, _) in shapes.iter().zip(&hidden).filter(|(_, hidden)| !**hidden) {
+    for (i, s) in shapes.iter().enumerate().filter(|(i, _)| !hidden[*i]) {
         let e = s.e;
         let group = if s.part { shapes.iter().position(|o| !o.part && o.holds(s.middle)) } else { None };
         let owner = group.map_or(e, |g| shapes[g].e);
-        let tall = height(e, s.area).clamp(2.5, 700.0);
+        let mut tall = height(e, s.area).clamp(2.5, 700.0);
+        if plinth[i] {
+            tall = tall.min(10.0);
+        }
+        // a shaft without a height ends where the part above it begins
+        if s.part && e.tag("height").is_empty() && e.tag("building:levels").is_empty() {
+            let above = parts.iter().filter(|p| s.holds(p.middle)).filter_map(|p| number(p.e, "min_height")).filter(|h| *h > 3.0).fold(f64::MAX, f64::min);
+            if above < 200.0 {
+                tall = above;
+            }
+        }
+        // shells and domes without a height: the larger, the higher
+        let curved = e.is("roof:shape", &["round", "spherical", "dome", "onion"]);
+        let shell = s.part && curved && e.tag("height").is_empty() && e.tag("building:levels").is_empty();
+        if shell {
+            tall = (10.0 + 1.6 * s.area.sqrt()).min(60.0);
+        }
         let base = number(e, "min_height").or(number(e, "building:min_level").map(|l| l * 3.2)).unwrap_or(0.0).clamp(0.0, tall - 0.5);
         if base < 1.0 {
             covered += s.area;
@@ -327,25 +364,53 @@ pub fn make(input: &Input) -> Model {
             if count > 0.0 { sum.map(|c: f64| c / count) } else { p.at(s.middle) }
         });
         let red = photo.is_some_and(|c| c[0] > c[2] + 28.0 && c[0] > c[1] + 14.0);
+        let material = match (e.tag("building:material"), owner.tag("building:material")) {
+            ("", all) => all,
+            (own, _) => own,
+        };
+        let old = ["monument", "ruins", "archaeological_site", "memorial", "city_gate", "triumphal_arch", "tomb"];
+        let office = owner.is("building", &["public", "civic", "office", "commercial", "hotel", "apartments", "residential", "government", "retail", "train_station"]);
+        // towers of glass are sights as well, but they do have windows
+        let modern = material == "glass" || height(owner, s.area).max(tall) > 150.0 && material.is_empty() && e.tag("building:colour").is_empty();
+        let sight = !modern && parts.len() > 2 && (owner.is("building", &["entertainment", "monument", "ruins", "tower", "triumphal_arch", "gate", "tomb", "mausoleum"]) || owner.is("historic", &old) && !office);
+        let called = |names: &[&str]| names.iter().any(|n| owner.tag("name:en").contains(n) || owner.tag("name").contains(n));
         let kind = match owner.tag("building") {
+            // steel that one can see through: the Eiffel Tower and its sisters
+            "entertainment" | "yes" | "roof" | "tower" | "monument" | "" if material == "metal" && tall > 15.0 => 'x',
             "church" | "cathedral" | "chapel" => 'h',
             "house" | "detached" | "semidetached_house" | "terrace" | "bungalow" | "farm" | "cabin" => 'd',
             "garage" | "garages" | "shed" | "carport" | "roof" | "hut" | "allotment_house" | "kiosk" | "greenhouse" => 'g',
             _ if owner.is("amenity", &["place_of_worship"]) => 'h',
+            _ if called(&["Colosse", "Amphithe", "Amphiteat", "Amfiteat", "Arena di Verona", "Aqueduct", "Parthenon", "Παρθεν", "Temple of Heph", "Erechth", "Propylaea"]) && !office => 'a',
+            _ if called(&["Taj Mahal", "Mausol", "Madras", "Medres", "Медресе", "Arc de Tr"]) && !office => 'p',
+            _ if sight && (s.part || plinth[i]) => 'm',
+            _ if owner.is("historic", &["archaeological_site", "ruins", "tomb", "city_gate"]) => 'm',
             _ => plan::house_letter(owner).unwrap_or(b'R') as char,
         };
+        let rise = number(e, "roof:height").filter(|h| *h >= 0.5).map_or(if shell { tall - 10.0 } else { 0.0 }, |h| h.min(tall));
         let roof = match e.tag("roof:shape") {
+            // a slope needs to know how high and which way
+            "skillion" if rise >= 2.0 && !e.tag("roof:direction").is_empty() => 7,
             "flat" | "skillion" => 0,
             "gabled" | "half-hipped" | "gambrel" | "saltbox" => 1,
             "hipped" | "mansard" => 2,
             "pyramidal" | "cone" | "spire" => 3,
-            "dome" | "onion" | "round" => 4,
+            "dome" | "spherical" => 4,
+            "round" => 5,
+            "onion" => 6,
+            "sail" => 8,
             _ if s.part => 0,
             _ if kind == 'd' || kind == 'h' && s.area < 1500.0 => 1,
             _ if red && tall < 24.0 => 2,
             _ if sampler.is_none() && kind == 'R' && tall < 9.5 && s.area < 260.0 => 2,
             _ => 0,
         };
+        // one number: the shape, ten times the metres of the roof, and for a slope the way it goes down in steps of ten degrees
+        let way = number(e, "roof:direction").filter(|_| roof >= 7).map_or(0, |d| {
+            let d = (d - input.frame.angle).to_radians();
+            ((-d.cos()).atan2(d.sin()).to_degrees().rem_euclid(360.0) / 10.0).round() as i32 % 36
+        });
+        let roof = if roof == 0 { 0 } else { roof + 10 * rise.round() as i32 + 10_000 * way };
         let title = title(owner);
         let title = titles.iter().position(|t| *t == title).unwrap_or_else(|| {
             titles.push(title);
@@ -355,14 +420,67 @@ pub fn make(input: &Input) -> Model {
         let rings: Vec<Vec<i32>> = s
             .rings
             .iter()
-            .filter(|r| plan::area(r) * meters * meters > 6.0)
-            .map(|r| simplify(r, 0.5 / meters).iter().flat_map(|p| [(p.0 * FINE).round() as i32, (p.1 * FINE).round() as i32]).collect())
+            .filter(|r| plan::area(r) * meters * meters > s.area.min(6.0) * 0.9)
+            .map(|r| simplify(r, if s.area < 12.0 { 0.2 } else { 0.5 } / meters).iter().flat_map(|p| [(p.0 * FINE).round() as i32, (p.1 * FINE).round() as i32]).collect())
             .collect();
         let roof_color = match paint("roof:colour", "roof:colour") {
             c if !c.is_empty() => calm(c, 92.0),
-            _ => photo.map(hex).unwrap_or_default(),
+            // shells covered with tiles are glazed and white, not terracotta
+            _ if shell && e.tag("roof:material") == "roof_tiles" => "f6f2e8".into(),
+            _ => photo.map(hex).unwrap_or_else(|| {
+                match e.tag("roof:material") {
+                    "copper" => "78988c",
+                    "roof_tiles" | "tile" | "tiles" => "a4624e",
+                    "slate" => "6c7484",
+                    "metal" | "zinc" | "metal_sheet" => "98a2b0",
+                    "glass" => "94adbd",
+                    "grass" => "86a26c",
+                    "gold" => "e4b440",
+                    "thatch" => "b49a62",
+                    _ => "",
+                }
+                .into()
+            }),
         };
-        buildings.push(json!([kind.to_string(), (tall * 10.0) as i32, (base * 10.0) as i32, roof, roof_color, calm(paint("building:colour", "building:colour"), 84.0), title, rings, group.map_or(-1, |g| g as i32)]));
+        let wall = match paint("building:colour", "building:colour") {
+            c if !c.is_empty() => calm(c, 84.0),
+            _ => match material {
+                "stone" | "limestone" => "dccfb2",
+                "sandstone" => "dcc190",
+                "marble" => "f0ece2",
+                "brick" => "b8705a",
+                "wood" | "timber_framing" => "b08a62",
+                "concrete" if tall > 38.0 => "d6ccba",
+                "" if tall > 38.0 && (e.is("roof:material", &["concrete"]) || material == "plaster") => "d6ccba",
+                _ if kind == 'a' || kind == 'p' => "dcc8a4",
+                _ if kind == 'm' => "e2d8c2",
+                _ => "",
+            }
+            .to_string(),
+        };
+        // a church that is only an outline as high as its spire: a nave with a tower or a dome on it
+        let side = s.area.sqrt();
+        if kind == 'h' && !s.part && !plinth[i] && s.rings.len() == 1 && tall > 24.0 && s.area > 220.0 && tall > 0.75 * side {
+            let nave = (tall * 0.42).max(10.0);
+            let east = [owner.tag("name"), owner.tag("name:en")].iter().any(|n| n.chars().any(|c| ('\u{400}'..'\u{500}').contains(&c)) || n.contains("Orthodox"));
+            let round = |x: f64, y: f64, r: f64| -> Vec<i32> { (0..12).flat_map(|k| { let a = k as f64 * std::f64::consts::PI / 6.0; [((x + r * a.cos()) * FINE).round() as i32, ((y + r * a.sin()) * FINE).round() as i32] }).collect() };
+            let group = i as i32;
+            buildings.push(json!(["h", (nave * 10.0) as i32, 0, 0, roof_color, wall, title, rings, group]));
+            let mut add = |x: f64, y: f64, r: f64, top: f64, shape: i32, rise: f64| {
+                let ring = round(x, y, (r / meters).max(3.0 / FINE));
+                buildings.push(json!(["h", (top * 10.0) as i32, (nave * 10.0) as i32, shape + 10 * rise.round() as i32, roof_color, wall, title, [ring], group]));
+            };
+            if east {
+                add(s.middle.0, s.middle.1, side * 0.16, tall, 6, side * 0.36);
+                for (u, v) in [(-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)] {
+                    add(s.middle.0 + u * side * 0.24 / meters, s.middle.1 + v * side * 0.24 / meters, side * 0.085, nave + (tall - nave) * 0.6, 6, side * 0.2);
+                }
+            } else {
+                add(s.middle.0, s.middle.1, side * 0.13, tall, 3, (tall - nave) * 0.5);
+            }
+            continue;
+        }
+        buildings.push(json!([kind.to_string(), (tall * 10.0) as i32, (base * 10.0) as i32, roof, roof_color, wall, title, rings, group.map_or(-1, |g| g as i32)]));
     }
 
     // ---------------------------------------------------------------- trees
