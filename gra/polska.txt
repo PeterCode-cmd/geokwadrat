@@ -1,0 +1,78 @@
+warszawa|52.2495|21.0110|Warszawa|Stare Miasto|t|Warsaw|Old Town
+palackultury|52.2315|21.0080|Warszawa|Pałac Kultury i Śródmieście||Warsaw|Palace of Culture and the centre
+krakow|50.0585|19.9375|Kraków|Rynek i Wawel|t|Kraków|Market Square and Wawel
+nowahuta|50.0725|20.0375|Kraków|Nowa Huta||Kraków|Nowa Huta
+gdansk|54.3500|18.6550|Gdańsk|Długi Targ i Motława|t|Gdańsk|Długi Targ and the Motława
+gdynia|54.5180|18.5450|Gdynia|port i Skwer Kościuszki||Gdynia|the port and Kościuszko Square
+sopot|54.4440|18.5650|Sopot|molo|t|Sopot|the pier
+hel|54.6070|18.8030|Hel|koniec półwyspu|t|Hel|the tip of the peninsula
+wroclaw|51.1110|17.0370|Wrocław|Rynek i Ostrów Tumski|t|Wrocław|Market Square and Cathedral Island
+poznan|52.4080|16.9340|Poznań|Stary Rynek|t|Poznań|Old Market Square
+torun|53.0110|18.6070|Toruń|nad Wisłą|t|Toruń|on the Vistula
+bydgoszcz|53.1230|18.0010|Bydgoszcz|Wyspa Młyńska|t|Bydgoszcz|Mill Island
+zamosc|50.7170|23.2527|Zamość|Rynek Wielki|t|Zamość|Great Market Square
+lublin|51.2490|22.5650|Lublin|Stare Miasto i zamek|t|Lublin|Old Town and the castle
+lodz|51.7700|19.4560|Łódź|Piotrkowska i Manufaktura||Łódź|Piotrkowska and Manufaktura
+katowice|50.2640|19.0240|Katowice|Spodek i Rynek||Katowice|Spodek and Market Square
+czestochowa|50.8120|19.1030|Częstochowa|Jasna Góra||Częstochowa|Jasna Góra
+zakopane|49.2950|19.9520|Zakopane|Krupówki||Zakopane|Krupówki
+kazimierzdolny|51.3220|21.9470|Kazimierz Dolny|nad Wisłą|t|Kazimierz Dolny|on the Vistula
+szczecin|53.4320|14.5510|Szczecin|plac Grunwaldzki|t|Szczecin|Grunwaldzki Square
+swinoujscie|53.9120|14.2490|Świnoujście|nad Świną|t|Świnoujście|on the Świna
+kolobrzeg|54.1810|15.5700|Kołobrzeg|port i starówka|t|Kołobrzeg|the port and the old town
+ustka|54.5830|16.8600|Ustka|port|t|Ustka|the port
+malbork|54.0390|19.0290|Malbork|zamek krzyżacki|t|Malbork|the Teutonic castle
+frombork|54.3570|19.6810|Frombork|wzgórze katedralne|t|Frombork|Cathedral Hill
+olsztyn|53.7770|20.4760|Olsztyn|Stare Miasto|t|Olsztyn|Old Town
+gizycko|54.0370|21.7650|Giżycko|między jeziorami|t|Giżycko|between the lakes
+mikolajki|53.8020|21.5720|Mikołajki|na Mazurach|t|Mikołajki|in Masuria
+bialystok|53.1310|23.1630|Białystok|Pałac Branickich||Białystok|Branicki Palace
+plock|52.5430|19.6880|Płock|wysoki brzeg Wisły|t|Płock|the high bank of the Vistula
+sandomierz|50.6790|21.7490|Sandomierz|Stare Miasto|t|Sandomierz|Old Town
+rzeszow|50.0390|22.0030|Rzeszów|Rynek||Rzeszów|Market Square
+przemysl|49.7830|22.7690|Przemyśl|nad Sanem|t|Przemyśl|on the San
+opole|50.6670|17.9230|Opole|nad Odrą|t|Opole|on the Oder
+jeleniagora|50.9030|15.7340|Jelenia Góra|Rynek|t|Jelenia Góra|Market Square
+paczkow|50.4640|17.0060|Paczków|miasto w murach|t|Paczków|the walled town
+gliwice|50.2940|18.6660|Gliwice|Rynek i śródmieście|t|Gliwice|Market Square and centre
+bielsko|49.8220|19.0450|Bielsko-Biała|zamek i centrum|t|Bielsko-Biała|the castle and the centre
+kielce|50.8700|20.6290|Kielce|Pałac Biskupów i Rynek|t|Kielce|the Bishops' Palace and Market Square
+radom|51.4020|21.1530|Radom|śródmieście||Radom|centre
+tarnow|50.0125|20.9880|Tarnów|Stare Miasto|t|Tarnów|Old Town
+nowysacz|49.6240|20.6940|Nowy Sącz|Rynek|t|Nowy Sącz|Market Square
+elblag|54.1610|19.3950|Elbląg|Stare Miasto nad rzeką|t|Elbląg|Old Town by the river
+koszalin|54.1910|16.1820|Koszalin|centrum||Koszalin|centre
+slupsk|54.4640|17.0290|Słupsk|zamek i centrum|t|Słupsk|the castle and the centre
+gorzow|52.7300|15.2410|Gorzów Wielkopolski|nad Wartą||Gorzów Wielkopolski|on the Warta
+zielonagora|51.9390|15.5050|Zielona Góra|deptak i Rynek|t|Zielona Góra|the promenade and Market Square
+legnica|51.2080|16.1610|Legnica|zamek i Rynek|t|Legnica|the castle and Market Square
+walbrzych|50.7710|16.2840|Wałbrzych|Rynek między wzgórzami|t|Wałbrzych|Market Square between the hills
+swidnica|50.8430|16.4890|Świdnica|Rynek|t|Świdnica|Market Square
+klodzko|50.4380|16.6530|Kłodzko|twierdza i starówka|t|Kłodzko|the fortress and the old town
+nysa|50.4740|17.3320|Nysa|Rynek i fortyfikacje|t|Nysa|Market Square and fortifications
+brzeg|50.8610|17.4670|Brzeg|zamek nad Odrą|t|Brzeg|the castle on the Oder
+kalisz|51.7620|18.0910|Kalisz|Rynek|t|Kalisz|Market Square
+gniezno|52.5350|17.5960|Gniezno|katedra|t|Gniezno|the cathedral
+leszno|51.8410|16.5750|Leszno|Rynek|t|Leszno|Market Square
+grudziadz|53.4860|18.7520|Grudziądz|spichrze nad Wisłą|t|Grudziądz|granaries on the Vistula
+chelmno|53.3490|18.4250|Chełmno|miasto w murach|t|Chełmno|the walled town
+wloclawek|52.6590|19.0680|Włocławek|katedra i Wisła||Włocławek|the cathedral and the Vistula
+stargard|53.3370|15.0420|Stargard|stare miasto w murach|t|Stargard|the walled old town
+leba|54.7590|17.5550|Łeba|port i plaża|t|Łeba|the port and the beach
+wladyslawowo|54.7920|18.4110|Władysławowo|port|t|Władysławowo|the port
+augustow|53.8440|22.9790|Augustów|między jeziorami|t|Augustów|between the lakes
+suwalki|54.1010|22.9310|Suwałki|centrum||Suwałki|centre
+elk|53.8260|22.3560|Ełk|nad jeziorem|t|Ełk|by the lake
+lomza|53.1780|22.0750|Łomża|centrum||Łomża|centre
+siedlce|52.1660|22.2800|Siedlce|pałac i ratusz||Siedlce|the palace and the town hall
+bialapodlaska|52.0330|23.1160|Biała Podlaska|park Radziwiłłów||Biała Podlaska|Radziwiłł Park
+chelm|51.1330|23.4760|Chełm|Górka|t|Chełm|Cathedral Hill
+jaroslaw|50.0170|22.6780|Jarosław|Rynek|t|Jarosław|Market Square
+sanok|49.5610|22.2060|Sanok|zamek nad Sanem|t|Sanok|the castle on the San
+krosno|49.6930|21.7650|Krosno|Rynek|t|Krosno|Market Square
+cieszyn|49.7500|18.6300|Cieszyn|miasto na granicy|t|Cieszyn|the town on the border
+wieliczka|49.9850|20.0560|Wieliczka|kopalnia soli|t|Wieliczka|the salt mine
+pszczyna|49.9780|18.9420|Pszczyna|zamek i park|t|Pszczyna|the castle and the park
+nikiszowiec|50.2440|19.0830|Katowice|Nikiszowiec||Katowice|Nikiszowiec
+wilanow|52.1650|21.0900|Warszawa|pałac w Wilanowie||Warsaw|Wilanów Palace
+narodowy|52.2395|21.0450|Warszawa|Stadion Narodowy i Praga||Warsaw|National Stadium and Praga

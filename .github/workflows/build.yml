@@ -1,0 +1,16 @@
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release
+      - run: ./zbuduj.sh
+      - run: ditto -c -k --keepParent Kwadrat.app Kwadrat.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kwadrat
+          path: Kwadrat.zip

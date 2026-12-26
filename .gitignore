@@ -1,0 +1,10 @@
+/target
+/cache
+/Kwadrat.app
+.DS_Store
+__pycache__
+/gra/data
+/gra/data2
+/strona
+hostido.*
+CLAUDE.md
