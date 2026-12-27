@@ -18,7 +18,7 @@ fn main() {
         let letter = |p: (f64, f64)| ground.get_pixel(at(p.0), at(p.1))[0];
         let Ok(terrain) = Terrain::load(center, tiles as f64 * frame.scale * 0.72, Path::new("cache")) else { println!("{} no heights", v[0]); continue };
         let from = (64.0 - tiles as f64 / 2.0, 64.0 - tiles as f64 / 2.0);
-        let new = model::relief(&terrain, &frame, from, tiles, &letter);
+        let new = model::relief(&terrain, &frame, from, tiles, &letter, &|_| false);
         let top = |l: &[i32]| l.iter().max().copied().unwrap_or(0) / 10;
         let old: Vec<i32> = rest["relief"].as_array().into_iter().flatten().filter_map(|v| v.as_i64()).map(|v| v as i32).collect();
         println!("{} {} m -> {} m", v[0], top(&old), top(&new));

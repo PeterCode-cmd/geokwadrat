@@ -184,7 +184,7 @@ fn step(input: &Value) -> Result<Vec<u8>, String> {
                 tiles: N,
                 pixels: if input["small"].as_bool() == Some(true) { 2048 } else { 3072 },
                 photo: shot.as_ref().ok().filter(|s| s.1.sharp).map(|s| &s.0),
-                terrain: terrain.as_ref(),
+                terrain: terrain.as_ref(), tint: None, high: None
             });
             let body = pack(&model.rest, &model.ground);
             p.built = Some(Built { frame: plan.frame, plan, rest: model.rest, photo: shot });

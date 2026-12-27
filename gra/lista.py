@@ -49,6 +49,21 @@ for a in fresh:
     for p in out[a]:
         if p['id'] in fresh[a]:
             p['day'] = next((n + 1 for n, d in enumerate(days) if p['id'] in d), 10 ** 6)
+# for the hints: the time zone of the world's places, and how far the sea is from the Polish ones
+import math
+try:
+    from timezonefinder import TimezoneFinder  # pip install timezonefinder
+    zones = TimezoneFinder()
+except ImportError:
+    zones = None
+known = {p['id']: p for a in ('world', 'poland') for p in json.loads((target / 'lista.json').read_text())[a]} if (target / 'lista.json').exists() else {}
+COAST = [(14.23, 53.92), (14.55, 53.95), (15.05, 54.05), (15.57, 54.19), (16.2, 54.28), (16.45, 54.48), (16.87, 54.6), (17.55, 54.76), (18.0, 54.83), (18.33, 54.84), (18.8, 54.61), (18.42, 54.73), (18.5, 54.62), (18.56, 54.45), (18.68, 54.4), (18.95, 54.35), (19.4, 54.38), (19.62, 54.45)]
+line = [(a[0] + (b[0] - a[0]) * k / 40, a[1] + (b[1] - a[1]) * k / 40) for a, b in zip(COAST, COAST[1:]) for k in range(41)]
+for p in out['world']:
+    p['tz'] = zones.timezone_at(lat=p['lat'], lng=p['lon']) if zones else known[p['id']]['tz']
+for p in out['poland']:
+    d = min(math.hypot((x - p['lon']) * 111.32 * math.cos(math.radians(p['lat'])), (y - p['lat']) * 111.2) for x, y in line)
+    p['sea'] = round(d) if d < 20 else round(d / 5) * 5
 # browsers keep the pictures for a week: a changed picture needs a new address
 for a in ('world', 'poland'):
     for p in out[a]:

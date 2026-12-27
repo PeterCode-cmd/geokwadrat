@@ -39,7 +39,7 @@ zywiec|49.6850|19.1930|Żywiec|Rynek i pałac|t|Żywiec|Market Square and the pa
 szczyrk|49.7170|19.0290|Szczyrk|w dolinie Żylicy|t|Szczyrk|in the Żylica valley
 ustron|49.7200|18.8110|Ustroń|piramidy uzdrowiska|t|Ustroń|the spa pyramids
 krynica|49.4210|20.9580|Krynica-Zdrój|deptak|t|Krynica-Zdrój|the promenade
-szczawnica|49.4260|20.4840|Szczawnica|w Pieninach|t|Szczawnica|in the Pieniny
+szczawnica|49.4260|20.4840|Szczawnica|w Pieninach|t:POL|Szczawnica|in the Pieniny
 rabka|49.6090|19.9660|Rabka-Zdrój|uzdrowisko|t|Rabka-Zdrój|the spa
 nowytarg|49.4820|20.0320|Nowy Targ|Rynek|t|Nowy Targ|Market Square
 gorlice|49.6550|21.1600|Gorlice|Rynek|t|Gorlice|Market Square
@@ -61,8 +61,8 @@ bilgoraj|50.5410|22.7220|Biłgoraj|centrum|t|Biłgoraj|centre
 pulawy|51.4150|21.9670|Puławy|pałac Czartoryskich||Puławy|the Czartoryski Palace
 naleczow|51.2860|22.2140|Nałęczów|park zdrojowy|t|Nałęczów|the spa park
 deblin|51.5640|21.8480|Dęblin|twierdza||Dęblin|the fortress
-wlodawa|51.5490|23.5490|Włodawa|nad Bugiem|t|Włodawa|on the Bug
-bialowieza|52.7010|23.8650|Białowieża|w puszczy|t|Białowieża|in the primeval forest
+wlodawa|51.5490|23.5490|Włodawa|nad Bugiem|t:POL|Włodawa|on the Bug
+bialowieza|52.7010|23.8650|Białowieża|w puszczy|t:POL|Białowieża|in the primeval forest
 hajnowka|52.7430|23.5810|Hajnówka|centrum|t|Hajnówka|centre
 bielskpodlaski|52.7650|23.1870|Bielsk Podlaski|centrum|t|Bielsk Podlaski|centre
 tykocin|53.2060|22.7740|Tykocin|nad Narwią|t|Tykocin|on the Narew
@@ -105,13 +105,13 @@ ostrowwlkp|51.6500|17.8060|Ostrów Wielkopolski|Rynek|t|Ostrów Wielkopolski|Mar
 rawicz|51.6090|16.8580|Rawicz|planty zamiast murów|t|Rawicz|parks instead of walls
 glogow|51.6630|16.0870|Głogów|odbudowana starówka|t|Głogów|the rebuilt old town
 boleslawiec|51.2630|15.5650|Bolesławiec|Rynek|t|Bolesławiec|Market Square
-zgorzelec|51.1520|14.9960|Zgorzelec|miasto na granicy|t|Zgorzelec|the town on the border
+zgorzelec|51.1520|14.9960|Zgorzelec|miasto na granicy|t:POL|Zgorzelec|the town on the border
 karpacz|50.7760|15.7560|Karpacz|pod Śnieżką|t|Karpacz|below Śnieżka
 szklarska|50.8260|15.5220|Szklarska Poręba|w Karkonoszach|t|Szklarska Poręba|in the Giant Mountains
-kudowa|50.4430|16.2430|Kudowa-Zdrój|park zdrojowy|t|Kudowa-Zdrój|the spa park
+kudowa|50.4430|16.2430|Kudowa-Zdrój|park zdrojowy|t:POL|Kudowa-Zdrój|the spa park
 ladek|50.3430|16.8790|Lądek-Zdrój|uzdrowisko|t|Lądek-Zdrój|the spa
 zabkowice|50.5890|16.8120|Ząbkowice Śląskie|Krzywa Wieża|t|Ząbkowice Śląskie|the Leaning Tower
-otmuchow|50.4660|17.1720|Otmuchów|między jeziorami|t|Otmuchów|between the lakes
+otmuchow|50.4660|17.1720|Otmuchów|między jeziorami|t:POL|Otmuchów|between the lakes
 prudnik|50.3210|17.5790|Prudnik|Rynek|t|Prudnik|Market Square
 piotrkow|51.4060|19.6950|Piotrków Trybunalski|Rynek Trybunalski|t|Piotrków Trybunalski|Tribunal Square
 lowicz|52.1070|19.9430|Łowicz|dwa rynki|t|Łowicz|two market squares

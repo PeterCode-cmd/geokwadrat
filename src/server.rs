@@ -461,7 +461,7 @@ fn build(app: &App, input: &Value) -> Reply {
         tiles: N,
         pixels: 3072,
         photo: photo.as_deref(),
-        terrain: terrain.as_ref(),
+        terrain: terrain.as_ref(), tint: None, high: None
     });
     let text = model.rest.to_string();
     let mut body = (text.len() as u32).to_be_bytes().to_vec();

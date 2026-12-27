@@ -18,7 +18,7 @@ fn main() {
         Photo { image: image::open(f).unwrap().to_rgb8(), west: b[0], south: b[1], east: b[2], north: b[3] }
     });
     let terrain = Terrain::load((lat, lon), radius, cache).ok();
-    let m = model::make(&model::Input { elements: &all, frame, from: ((128 - tiles as i32) as f64 / 2.0, (128 - tiles as i32) as f64 / 2.0), tiles, pixels, photo: photo.as_ref(), terrain: terrain.as_ref() });
+    let m = model::make(&model::Input { elements: &all, frame, from: ((128 - tiles as i32) as f64 / 2.0, (128 - tiles as i32) as f64 / 2.0), tiles, pixels, photo: photo.as_ref(), terrain: terrain.as_ref(), tint: None, high: None });
     println!("{} buildings, {} trees, covered {:.1}%", m.rest["buildings"].as_array().unwrap().len(), m.rest["trees"].as_array().unwrap().len() / 3, m.rest["covered"].as_f64().unwrap() * 100.0);
     if let Some(photo) = &photo {
         let real = kwadrat::reality::render(photo, &m.rest, &frame, (-64.0, -64.0), 256.0, 12.0);

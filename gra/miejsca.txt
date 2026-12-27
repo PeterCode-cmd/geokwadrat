@@ -17,7 +17,7 @@ norymberga|49.4540|11.0775|Norymberga|Niemcy, stare miasto w murach|t|Nuremberg|
 praga|50.0870|14.4150|Praga|Czechy, Hradczany i Stare Miasto|t|Prague|Czechia, Hradčany and the Old Town
 wieden|48.2065|16.3680|Wiedeń|Austria, wokół Ringu|t|Vienna|Austria, around the Ring
 budapeszt|47.5010|19.0430|Budapeszt|Węgry, nad Dunajem|t|Budapest|Hungary, on the Danube
-dubrownik|42.6440|18.1080|Dubrownik|Chorwacja, stare miasto|t|Dubrovnik|Croatia, old town
+dubrownik|42.6440|18.1080|Dubrownik|Chorwacja, stare miasto|t:HRV|Dubrovnik|Croatia, old town
 ateny|37.9735|23.7270|Ateny|Grecja, Akropol|w|Athens|Greece, the Acropolis
 santoryn|36.4185|25.4310|Santoryn|Grecja, Fira|wD|Santorini|Greece, Fira
 valletta|35.8985|14.5125|Valletta|Malta|wD|Valletta|Malta
@@ -76,7 +76,7 @@ marsylia|43.2955|5.3730|Marsylia|Francja, Stary Port|t|Marseille|France, the Old
 lyon|45.7600|4.8320|Lyon|Francja, między Rodanem a Saoną|t|Lyon|France, between the Rhône and the Saône
 bordeaux|44.8410|-0.5700|Bordeaux|Francja, nad Garonną|t|Bordeaux|France, on the Garonne
 nicea|43.6960|7.2720|Nicea|Francja, Promenada Anglików|t|Nice|France, Promenade des Anglais
-strasburg|48.5820|7.7500|Strasburg|Francja, Grande Île|t|Strasbourg|France, Grande Île
+strasburg|48.5820|7.7500|Strasburg|Francja, Grande Île|t:FRA|Strasbourg|France, Grande Île
 bruksela|50.8470|4.3550|Bruksela|Belgia, Grand-Place|t|Brussels|Belgium, Grand-Place
 antwerpia|51.2200|4.4010|Antwerpia|Belgia, nad Skaldą|t|Antwerp|Belgium, on the Scheldt
 rotterdam|51.9130|4.4860|Rotterdam|Holandia, most Erazma||Rotterdam|Netherlands, Erasmus Bridge
@@ -89,7 +89,7 @@ kolonia|50.9410|6.9590|Kolonia|Niemcy, katedra i Ren||Cologne|Germany, the cathe
 drezno|51.0530|13.7380|Drezno|Niemcy, nad Łabą|t|Dresden|Germany, on the Elbe
 lipsk|51.3400|12.3750|Lipsk|Niemcy, śródmieście|t|Leipzig|Germany, centre
 zurych|47.3720|8.5410|Zurych|Szwajcaria, nad Limmatem|t|Zurich|Switzerland, on the Limmat
-genewa|46.2050|6.1480|Genewa|Szwajcaria, fontanna i jezioro|t|Geneva|Switzerland, the fountain and the lake
+genewa|46.2050|6.1480|Genewa|Szwajcaria, fontanna i jezioro|t:CHE|Geneva|Switzerland, the fountain and the lake
 mediolan|45.4650|9.1890|Mediolan|Włochy, katedra|t|Milan|Italy, the cathedral
 turyn|45.0690|7.6860|Turyn|Włochy, Piazza Castello|t|Turin|Italy, Piazza Castello
 neapol|40.8380|14.2500|Neapol|Włochy, port i zamki|t|Naples|Italy, the port and the castles

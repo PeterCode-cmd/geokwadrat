@@ -1,6 +1,6 @@
 [package]
 name = "kwadrat"
-version = "0.11.0"
+version = "0.12.3"
 edition = "2024"
 description = "Real places as pixel art cities: a builder, a guessing game and SimCity 2000 files"
 repository = "https://github.com/PeterCode-cmd/geokwadrat"

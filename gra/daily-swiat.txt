@@ -24,10 +24,10 @@ graz|47.0710|15.4390|Graz|Austria, wzgórze zamkowe|t|Graz|Austria, the castle h
 innsbruck|47.2680|11.3930|Innsbruck|Austria, nad Innem|t|Innsbruck|Austria, on the Inn
 donaucity|48.2330|16.4130|Wiedeń|Donau City|t|Vienna|Donau City
 lucerna|47.0520|8.3070|Lucerna|Szwajcaria, nad jeziorem|t|Lucerne|Switzerland, by the lake
-bazylea|47.5570|7.5920|Bazylea|Szwajcaria, w zakolu Renu|t|Basel|Switzerland, in a bend of the Rhine
+bazylea|47.5570|7.5920|Bazylea|Szwajcaria, w zakolu Renu|t:CHE|Basel|Switzerland, in a bend of the Rhine
 zermatt|46.0210|7.7480|Zermatt|Szwajcaria, pod Matterhornem||Zermatt|Switzerland, below the Matterhorn
 lugano|46.0040|8.9510|Lugano|Szwajcaria, nad jeziorem|t|Lugano|Switzerland, by the lake
-vaduz|47.1410|9.5210|Vaduz|Liechtenstein|t|Vaduz|Liechtenstein
+vaduz|47.1410|9.5210|Vaduz|Liechtenstein|t:LIE|Vaduz|Liechtenstein
 sanmarino|43.9360|12.4470|San Marino|na górze Titano|t|San Marino|on Mount Titano
 andora|42.5070|1.5210|Andora|w dolinie Pirenejów||Andorra la Vella|in a valley of the Pyrenees
 gibraltar|36.1350|-5.3500|Gibraltar|Skała|t|Gibraltar|the Rock
@@ -55,7 +55,7 @@ coimbra|40.2080|-8.4250|Coimbra|Portugalia, uniwersytet na wzgórzu|t|Coimbra|Po
 siena|43.3180|11.3310|Siena|Włochy, Piazza del Campo|t|Siena|Italy, Piazza del Campo
 lukka|43.8430|10.5050|Lukka|Włochy, miasto w murach|t|Lucca|Italy, the walled city
 matera|40.6660|16.6110|Matera|Włochy, miasto w skale|t|Matera|Italy, the city in the rock
-triest|45.6500|13.7690|Triest|Włochy, nad Adriatykiem|t|Trieste|Italy, on the Adriatic
+triest|45.6500|13.7690|Triest|Włochy, nad Adriatykiem|t:ITA|Trieste|Italy, on the Adriatic
 bari|41.1280|16.8690|Bari|Włochy, stare miasto i port|t|Bari|Italy, the old town and the port
 katania|37.5030|15.0870|Katania|Włochy, pod Etną|t|Catania|Italy, below Etna
 syrakuzy|37.0610|15.2930|Syrakuzy|Włochy, wyspa Ortigia|t|Syracuse|Italy, the island of Ortygia
@@ -134,7 +134,7 @@ dhaka|23.7620|90.3790|Dhaka|Bangladesz, parlament|LP|Dhaka|Bangladesh, the parli
 lahaur|31.5880|74.3130|Lahaur|Pakistan, fort i meczet|LDb|Lahore|Pakistan, the fort and the mosque
 islamabad|33.7290|73.0480|Islamabad|Pakistan, meczet Fajsala|L|Islamabad|Pakistan, Faisal Mosque
 male|4.1750|73.5090|Male|Malediwy, miasto-wyspa|LP|Malé|Maldives, an island city
-rangun|16.7980|96.1500|Rangun|Mjanma, pagoda Szwedagon|P|Yangon|Myanmar, Shwedagon Pagoda
+rangun|16.7980|96.1500|Rangun|Mjanma, pagoda Szwedagon|P:MMR|Yangon|Myanmar, Shwedagon Pagoda
 chiangmai|18.7880|98.9870|Chiang Mai|Tajlandia, miasto za fosą|LPt|Chiang Mai|Thailand, the moated city
 angkor|13.4120|103.8670|Angkor|Kambodża, Angkor Wat|P|Angkor|Cambodia, Angkor Wat
 hoian|15.8790|108.3300|Hội An|Wietnam, stare miasto|Pt|Hội An|Vietnam, old town

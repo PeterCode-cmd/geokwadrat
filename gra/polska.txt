@@ -18,7 +18,7 @@ czestochowa|50.8120|19.1030|Częstochowa|Jasna Góra||Częstochowa|Jasna Góra
 zakopane|49.2950|19.9520|Zakopane|Krupówki||Zakopane|Krupówki
 kazimierzdolny|51.3220|21.9470|Kazimierz Dolny|nad Wisłą|t|Kazimierz Dolny|on the Vistula
 szczecin|53.4320|14.5510|Szczecin|plac Grunwaldzki|t|Szczecin|Grunwaldzki Square
-swinoujscie|53.9120|14.2490|Świnoujście|nad Świną|t|Świnoujście|on the Świna
+swinoujscie|53.9120|14.2490|Świnoujście|nad Świną|t:POL|Świnoujście|on the Świna
 kolobrzeg|54.1810|15.5700|Kołobrzeg|port i starówka|t|Kołobrzeg|the port and the old town
 ustka|54.5830|16.8600|Ustka|port|t|Ustka|the port
 malbork|54.0390|19.0290|Malbork|zamek krzyżacki|t|Malbork|the Teutonic castle
@@ -33,7 +33,7 @@ rzeszow|50.0390|22.0030|Rzeszów|Rynek||Rzeszów|Market Square
 przemysl|49.7830|22.7690|Przemyśl|nad Sanem|t|Przemyśl|on the San
 opole|50.6670|17.9230|Opole|nad Odrą|t|Opole|on the Oder
 jeleniagora|50.9030|15.7340|Jelenia Góra|Rynek|t|Jelenia Góra|Market Square
-paczkow|50.4640|17.0060|Paczków|miasto w murach|t|Paczków|the walled town
+paczkow|50.4640|17.0060|Paczków|miasto w murach|t:POL|Paczków|the walled town
 gliwice|50.2940|18.6660|Gliwice|Rynek i śródmieście|t|Gliwice|Market Square and centre
 bielsko|49.8220|19.0450|Bielsko-Biała|zamek i centrum|t|Bielsko-Biała|the castle and the centre
 kielce|50.8700|20.6290|Kielce|Pałac Biskupów i Rynek|t|Kielce|the Bishops' Palace and Market Square
@@ -70,7 +70,7 @@ chelm|51.1330|23.4760|Chełm|Górka|t|Chełm|Cathedral Hill
 jaroslaw|50.0170|22.6780|Jarosław|Rynek|t|Jarosław|Market Square
 sanok|49.5610|22.2060|Sanok|zamek nad Sanem|t|Sanok|the castle on the San
 krosno|49.6930|21.7650|Krosno|Rynek|t|Krosno|Market Square
-cieszyn|49.7500|18.6300|Cieszyn|miasto na granicy|t|Cieszyn|the town on the border
+cieszyn|49.7500|18.6300|Cieszyn|miasto na granicy|t:POL|Cieszyn|the town on the border
 wieliczka|49.9850|20.0560|Wieliczka|kopalnia soli|t|Wieliczka|the salt mine
 pszczyna|49.9780|18.9420|Pszczyna|zamek i park|t|Pszczyna|the castle and the park
 nikiszowiec|50.2440|19.0830|Katowice|Nikiszowiec||Katowice|Nikiszowiec

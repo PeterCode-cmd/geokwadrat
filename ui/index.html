@@ -201,6 +201,7 @@ dialog h2{margin:0 0 8px;font-size:36px}dialog p{margin:0 0 14px;white-space:pre
 #gt{background:var(--sun);color:var(--ink);min-width:84px;justify-content:center;font-size:32px}#gt.hot{background:var(--hot);color:#fff;animation:bl2 1s steps(2) infinite}@keyframes bl2{50%{transform:translateY(-3px)}}
 #ghud .r{margin-left:auto;display:flex;gap:8px}
 #gleft{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;z-index:2}
+#gtips{position:absolute;left:0;bottom:calc(100% + 8px);width:min(350px,calc(100vw - 20px));display:grid;gap:6px;background:var(--panel);border:3px solid var(--line);padding:10px;z-index:3}#gtips[hidden]{display:none}#gtips button,#gleft #gtips button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-size:22px;line-height:1.05;min-height:46px;padding:6px 10px;white-space:normal}#gtips b{flex:none;font-weight:400;color:var(--hotd);white-space:nowrap}#gleft #gtips button.got{background:var(--soft);box-shadow:none;opacity:1;filter:none;border-color:var(--ink);color:var(--ink);cursor:default}#gtips .got b{color:inherit}#gmax{margin:0;font-size:14px;line-height:1.3}
 #gn{width:64px;height:64px;background:var(--panel);border:3px solid var(--line);image-rendering:auto}
 #gmap{position:absolute;right:14px;bottom:14px;width:330px;height:290px;padding:10px;display:grid;grid-template-rows:1fr auto;gap:8px;z-index:3;transition:width .22s steps(6),height .22s steps(6)}
 #gmap.big{width:min(860px,calc(100vw - 28px));height:min(640px,calc(100vh - 90px))}
@@ -246,9 +247,9 @@ body[data-g=fly] #gmap,body[data-g=fly] #gleft,body[data-g=result] #gleft,body[d
 </div></section>
 <section id="game" class="scr">
 <div id="ghud"><div class="chip" id="gr"></div><div class="chip" id="gp"></div><div class="chip" id="gt" role="timer"></div><div class="r"><button id="gsnd" aria-pressed="false" aria-label="Dźwięk"><span class="lg">Dźwięk</span><span class="sm">♪</span></button><button id="gquit" aria-label="Zakończ"><span class="lg">Zakończ</span><span class="sm">×</span></button></div></div>
-<div id="gleft"><canvas id="gn" width="88" height="88" role="img" aria-label="Kompas: czerwona strzałka pokazuje północ"></canvas><button id="gzo" aria-label="Oddal miasto">−</button><button id="gzi" aria-label="Przybliż miasto">+</button><button id="ghint"><span class="lg">Pokaż napisy (−30%)</span><span class="sm">Napisy −30%</span></button></div>
+<div id="gleft"><canvas id="gn" width="88" height="88" role="img" aria-label="Kompas: czerwona strzałka pokazuje północ"></canvas><button id="gzo" aria-label="Oddal miasto">−</button><button id="gzi" aria-label="Przybliż miasto">+</button><button id="ghint" aria-expanded="false" aria-controls="gtips">Podpowiedzi</button><div id="gtips" role="group" aria-label="Podpowiedzi" hidden><button data-t="a"><span></span><b>−10%</b></button><button data-t="c"><span>Pokaż nazwy ulic i miejsc</span><b>−20%</b></button><button data-t="b"><span>Zaznacz okolicę na mapie</span><b>−30%</b></button><p id="gmax"></p></div></div>
 <div id="gmap" class="win"><button id="gopen" aria-expanded="false" aria-controls="gmw">Mapa ▲</button><div id="gmw"><canvas id="gm" tabindex="0" aria-label="Mapa. Kliknij, aby wbić pinezkę. Strzałki przesuwają mapę, spacja wbija pinezkę w środku."></canvas><div id="gmz"><button id="gin" aria-label="Przybliż mapę">+</button><button id="gout" aria-label="Oddal mapę">−</button><button id="gless" aria-label="Zmniejsz mapę">×</button></div></div><button class="go" id="gok" disabled>Postaw pinezkę</button></div>
-<div id="ginfo" class="win" hidden><h2 id="gname"></h2><p id="gwhere"></p><div id="gline"><span id="gfar"></span><span id="gpts"></span></div><div class="bar"><i id="gbar"></i></div><div class="two"><button id="gsee">Obejrzyj miasto</button><button class="go" id="gnext"></button></div></div>
+<div id="ginfo" class="win" hidden><h2 id="gname"></h2><p id="gwhere"></p><div id="gline"><span id="gfar"></span><span id="gpts"></span></div><p id="gcost" hidden></p><div class="bar"><i id="gbar"></i></div><div class="two"><button id="gsee">Obejrzyj miasto</button><button class="go" id="gnext"></button></div></div>
 <div id="gsum" class="win" hidden><h2 id="gst"></h2><div id="gsp"></div><p id="grec"></p><div id="grows"></div><div id="gday" hidden></div><p id="gnew" hidden></p><button class="go" id="gagain">Jeszcze raz</button><div class="seg"><button id="gshare">Kopiuj wynik</button><button id="gmenu">Menu</button></div></div>
 </section>
 <dialog id="dlg"><div class="win"><h2 id="dh"></h2><img id="di" alt="Pocztówka z miasta" hidden><p id="dt"></p><button class="go" id="dc"></button><button id="d2">Zamknij</button></div></dialog>
@@ -283,7 +284,7 @@ body[data-s=start] #start,body[data-s=setup] #setup{display:flex;flex-direction:
 }
 @media(max-width:760px) and (min-height:521px){#map .win,#pick .win{padding:12px}#pick .win{max-height:none}}
 @media(max-width:760px) and (min-height:521px) and (max-height:640px){#stats,#map label{display:none}}
-@media(max-width:345px){#gtime button{font-size:16px;letter-spacing:0}#ghud .chip{font-size:20px;padding:6px 8px}}
+@media(max-width:345px){#gleft{gap:4px}#gleft>button{padding:6px 8px;font-size:19px}#gtime button{font-size:16px;letter-spacing:0}#ghud .chip{font-size:20px;padding:6px 8px}}
 @media(max-width:1000px),(max-height:520px){#hint,#zo,#zi{display:none}#pq{font-size:19px}}
 @media(max-height:520px) and (min-width:560px){
 #setup .win>p{display:none}#setup h2{font-size:34px}#stats div:nth-child(n+3){display:none}
@@ -291,7 +292,7 @@ body[data-s=start] #start,body[data-s=setup] #setup{display:flex;flex-direction:
 /* the panel stands beside the map */
 #map .win,#pick .win{left:auto;right:8px;top:8px;bottom:auto;transform:none;width:272px;padding:12px;gap:8px}#map .sub{display:none}#map h2{font-size:26px}#pick h2{display:none}#pt{min-height:0;margin:0}
 #osm,#po{right:auto;left:10px;top:auto;bottom:8px;max-width:none;text-align:left}#load{left:auto;right:8px;bottom:auto;top:8px;transform:none;width:280px}#pz{left:10px;right:auto;top:auto;bottom:34px}
-#gleft{bottom:12px}#gmap:not(.big):not(.full){left:auto;right:10px;min-width:210px}#gmap.big{left:10px;right:10px;width:auto;height:calc(100vh - 66px);height:calc(100dvh - 66px)}
+#gleft{bottom:12px}#gleft #gtips{width:330px;gap:4px;padding:7px}#gleft #gtips button{min-height:36px;font-size:18px;padding:3px 9px}#gmap:not(.big):not(.full){left:auto;right:10px;min-width:210px}#gmap.big{left:10px;right:10px;width:auto;height:calc(100vh - 66px);height:calc(100dvh - 66px)}
 #ginfo{left:10px;transform:none;width:300px;bottom:10px}#gsum{left:10px;bottom:10px;top:auto;transform:none;width:min(600px,calc(100vw - 20px));grid-template-columns:1fr 1.1fr;column-gap:18px;align-content:start}#gsum #grows{grid-column:2;grid-row:1/span 5}#gsum #gagain,#gsum .seg{grid-row:6}#gday small{font-size:10px}
 #build .win{bottom:8px;padding:10px 14px}#build h2{font-size:24px;margin-bottom:6px}#bl{margin-top:6px}#src{bottom:62px}#wx{width:min(560px,calc(100vw - 20px))}#wk{grid-template-columns:repeat(8,1fr);gap:4px}#wx .hd button{min-height:34px;font-size:22px}#wx{gap:4px}#wx b{margin-top:1px;font-size:20px}#wx .seg button,#wn{min-height:38px}#sizes button,#psz button{font-size:18px}#pq{font-size:16px;padding:0 5px}#pf button{padding:8px 9px;font-size:20px}
 }

@@ -25,7 +25,7 @@ fn main() {
     }
     lap("hills");
     let more: Vec<&osm::Element> = parts.iter().flatten().collect();
-    let model = model::make(&model::Input { elements: &more, frame: plan.frame, from: (0.0, 0.0), tiles: N, pixels: 3072, photo: None, terrain: terrain.as_ref() });
+    let model = model::make(&model::Input { elements: &more, frame: plan.frame, from: (0.0, 0.0), tiles: N, pixels: 3072, photo: None, terrain: terrain.as_ref(), tint: None, high: None });
     lap("model");
     println!("{} bytes", model.rest.to_string().len());
     lap("text");

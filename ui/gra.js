@@ -3,7 +3,7 @@
 function makeGame(K) {
   const { $, note, num } = K, still = K.calm, ROUNDS = 5, TAU = Math.PI * 2;
   const T = LANG.tr, called = p => LANG.names(p), DAY = 864e5;
-  const AREA = { world: { t: 'Świat', reach: 2000, free: 15, view: [12, 28, 1] }, poland: { t: 'Polska', reach: 130, free: 3, view: [19.3, 52.05, 0] } };
+  const AREA = { world: { t: 'Świat', reach: 2000, free: 15, ring: 2500, view: [12, 28, 1] }, poland: { t: 'Polska', reach: 130, free: 3, ring: 200, view: [19.3, 52.05, 0] } };
   const TIMES = [[0, 'Bez limitu'], [120, '2 minuty'], [60, '1 minuta'], [30, '30 sekund']];
   let store = { seen: [], best: {}, daily: {} }; try { store = { ...store, ...JSON.parse(localStorage.getItem('kwadrat-gra') || '{}') }; } catch {}
   const keep = () => { try { localStorage.setItem('kwadrat-gra', JSON.stringify(store)); } catch {} };
@@ -12,7 +12,7 @@ function makeGame(K) {
 
   /* ---------- the cities, made ahead of time in a thread of the game ---------- */
   let shop = null;
-  async function make(p) { shop = shop || K.workshop(); const d = K.tidy(p.id, await shop('place', { key: p.id, url: K.here('gra/' + p.id + '.webp' + (p.v ? '?' + p.v : '')), look: p.look })), name = [p.name, p.nameEn || p.name].map(s => s.toLowerCase()); d.names = d.names.filter(s => !name.some(q => s[2].toLowerCase().includes(q))); d.look = p.look; d.name = p.name; return K.plan(d, 0, 0, 128, true, shop); }
+  async function make(p) { shop = shop || K.workshop(); const d = K.tidy(p.id, await shop('place', { key: p.id, url: K.here('gra/' + p.id + '.webp' + (p.v ? '?' + p.v : '')), look: p.look })), name = [p.name, p.nameEn || p.name].map(s => s.toLowerCase()); d.names = d.names.filter(s => !name.some(q => s[2].toLowerCase().includes(q))); d.name = p.name; return K.plan(d, 0, 0, 128, true, shop); }
   const leave = c => { if (c) { shop('drop', { key: c.d.key }).catch(() => {}); K.forget(c); } };
   // a promise that knows whether it is ready
   function prepare(p) { const o = { p, city: null, bad: null }; o.wait = make(p).then(c => { o.city = c; }, e => { o.bad = e; }); return o; }
@@ -31,6 +31,19 @@ function makeGame(K) {
     // the smaller towns come after the map, so that the first round does not wait for them
     fetch('gra/miasta.json').then(r => r.json()).then(l => { for (const q of l) { q.x = mx(q[0]); q.y = my(q[1]); } o.many = l; drawn = ''; }).catch(() => {});
     return o; })();
+  /* finer things, fetched only when the player comes closer: coasts, borders, rivers and lakes of the world (Natural Earth 1:10m), waters of Poland (OpenStreetMap), shaded hills */
+  const more = {}, still404 = new Set(), want = (id, get) => { if (more[id] !== undefined || still404.has(id)) return more[id]; more[id] = null; get().then(v => { more[id] = v; drawn = ''; }).catch(() => { delete more[id]; still404.add(id); setTimeout(() => still404.delete(id), 20000); }); return null; };
+  const HILLY = '0 17f8 7ffc ffff ffff ffbd 7fdc 3ffa f77b e770 c870 0'.split(' ').map(x => parseInt(x, 16)); let looks = 0;
+  const hills = (file, tile) => async () => { const r = await fetch('gra/' + file); if (!r.ok) throw 0; const f = await r.blob(), im = await createImageBitmap(f); let half = im; if (tile) return { im }; try { half = await createImageBitmap(f, { resizeWidth: im.width >> 2, resizeHeight: im.height >> 2, resizeQuality: 'high' }); } catch {} return { im, half }; };
+  // a line that knows its frame and draws itself when somebody looks there
+  const strip = (r, k, close) => { const n = r.length >> 1, p = new Float32Array(n * 2), o = { p, a: 9, b: 9, c: -9, d: -9, close }; let x = 0, y = 0; for (let i = 0; i < n; i++) { x += r[i * 2]; y += r[i * 2 + 1]; const X = p[i * 2] = mx(x / k), Y = p[i * 2 + 1] = my(Math.max(-85, y / k)); if (X < o.a) o.a = X; if (X > o.c) o.c = X; if (Y < o.b) o.b = Y; if (Y > o.d) o.d = Y; } return o; };
+  const run = (path, p, back, on) => { const n = p.length / 2; for (let j = on ? 1 : 0; j < n; j++) { const i = (back ? n - 1 - j : j) * 2; if (j || on) path.lineTo(p[i], p[i + 1]); else path.moveTo(p[i], p[i + 1]); } }, way = o => { if (!o.path) { o.path = new Path2D(); run(o.path, o.p, false, false); if (o.close) o.path.closePath(); } return o.path; };
+  async function details() {
+    const d = await (await fetch('gra/szczegoly.json')).json(), rest = () => new Promise(r => setTimeout(r)), k = d.k, arcs = []; for (let i = 0; i < d.arcs.length; i++) { arcs.push(strip(d.arcs[i], k)); arcs[i].coast = d.coast[i] === '1'; if (i % 700 === 699) await rest(); }
+    const land = d.land.map(([a, l]) => [tint(a), l.map(q => { const o = { a: 9, b: 9, c: -9, d: -9, q }; for (const i of q) { const e = arcs[i < 0 ? ~i : i]; o.a = Math.min(o.a, e.a); o.b = Math.min(o.b, e.b); o.c = Math.max(o.c, e.c); o.d = Math.max(o.d, e.d); } return o; })]); await rest();
+    const rivers = []; for (let i = 0; i < d.rivers.length; i++) { rivers.push([d.rivers[i][0], strip(d.rivers[i][1], k)]); if (i % 900 === 899) await rest(); } const lakes = d.lakes.flatMap(([z, l]) => [[z, l.map(r => strip(r, k, true))]]); return { arcs, land, rivers, lakes };
+  }
+  async function waters() { const d = await (await fetch('gra/woda-pl.json')).json(); return { rivers: d.rivers.map(([z, r]) => [z, strip(r, d.k)]), lakes: d.lakes.map(([z, r]) => [z, strip(r, d.k, true)]) }; }
   const cv = $('gm'), ctx = cv.getContext('2d'), low = document.createElement('canvas'), lg = low.getContext('2d');
   let v = { x: .5, y: .4, z: 400 }, t = { ...v }, size = [0, 0], drawn = '', pin = null, D = 1;
   const least = () => Math.max(size[0], size[1] * 1.25, 200), limit = q => { q.z = Math.max(least(), Math.min(3e5, q.z)); const w = size[0] / 2 / q.z, h = size[1] / 2 / q.z; q.x = Math.max(w, Math.min(1 - w, q.x)); q.y = Math.max(Math.min(.5, .1 + h), Math.min(Math.max(.5, .78 - h), q.y)); return q; };
@@ -43,7 +56,28 @@ function makeGame(K) {
     const q = 2, w = Math.ceil(b.w / q), h = Math.ceil(b.h / q), g = lg; if (low.width !== w || low.height !== h) { low.width = w; low.height = h; }
     const s = b.z / q, level = Math.log2(b.z / 256), near = level > 5.4 || area() === 'poland' && level > 4.4; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#4a9fd3'; g.fillRect(0, 0, w, h); g.fillStyle = '#5cabdb'; const ox = Math.round(b.x * s), oy = Math.round(b.y * s); for (let y = -(oy % 14) - 14; y < h; y += 14) for (let x = -(ox % 22) - 22; x < w; x += 22) g.fillRect(x + (Math.round((y + oy) / 14) & 1) * 11, y, 4, 1);
     const layer = ([l, lakes, rivers]) => { g.lineJoin = 'bevel'; g.lineWidth = (level > 3 ? 3 : 2) / s; g.strokeStyle = '#2f76a6'; for (const [, p] of l) g.stroke(p); for (const [c, p] of l) { g.fillStyle = c; g.fill(p, 'evenodd'); } g.lineWidth = 1 / s; g.strokeStyle = '#4a9fd3'; if (level > 2.6) g.stroke(rivers); g.fillStyle = '#4a9fd3'; g.fill(lakes); g.strokeStyle = '#7d5a5f'; for (const [, p] of l) g.stroke(p); };
-    g.setTransform(s, 0, 0, s, w / 2 - b.x * s, h / 2 - b.y * s); if (!(near && b.x - b.w / 2 / b.z > land.box[0] && b.x + b.w / 2 / b.z < land.box[2] && b.y - b.h / 2 / b.z > land.box[1] && b.y + b.h / 2 / b.z < land.box[3])) layer(level < 3 ? land.far : land.mid);
+    const X = b.w / 2 / b.z, Y = b.h / 2 / b.z, seen = o => o.a < b.x + X && o.c > b.x - X && o.b < b.y + Y && o.d > b.y - Y, fine = level > 3.3 ? want('fine', details) : more.fine, world = want('hills', hills('gory.webp'));
+    const place = () => g.setTransform(s, 0, 0, s, w / 2 - b.x * s, h / 2 - b.y * s);
+    // shaded hills: one picture of the whole world, and closer by tiles, 16 across the world, everywhere alike. A tile on its way is stood in for by its part of the big picture
+    const shade = () => {
+      if (!world) return; const T = 459 / 4096, V = 2382 / 4096; g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true;
+      if (level < 5.9) g.drawImage(s < world.im.width * .45 ? world.half : world.im, 0, T, 1, V); // from far away the smaller picture: no specks
+      else { g.setTransform(1, 0, 0, 1, 0, 0); const px = i => Math.round((i / 16 - b.x) * s + w / 2), py = i => Math.round((i / 16 - b.y) * s + h / 2);
+        for (let j = Math.max(0, (b.y - Y) * 16 | 0); j <= Math.min(11, (b.y + Y) * 16); j++) for (let i = Math.max(0, (b.x - X) * 16 | 0); i <= Math.min(15, (b.x + X) * 16); i++) { if (!(HILLY[j] >> i & 1)) continue; const t = want('t' + i + '_' + j, hills(`gory/${i}_${j}.webp`, true)), x = px(i), y = py(j), W = px(i + 1) - x, H = py(j + 1) - y, im = world.im; if (t) { t.used = ++looks; g.drawImage(t.im, x, y, W, H); } else g.drawImage(im, i / 16 * im.width, (j / 16 - T) / V * im.height, im.width / 16, im.height / 16 / V, x, y, W, H); }
+        const l = Object.keys(more).filter(k => k[0] === 't' && more[k]); if (l.length > 24) for (const k of l.sort((x, y) => more[x].used - more[y].used).slice(0, l.length - 24)) { more[k].im.close(); delete more[k]; } place(); }
+      g.globalCompositeOperation = 'source-over';
+    };
+    const closer = () => {
+      const arcs = fine.arcs.filter(seen), wet = want('water', waters), P = land.box, home = P[0] < b.x + X && P[2] > b.x - X && P[1] < b.y + Y && P[3] > b.y - Y; g.lineJoin = 'bevel'; g.lineWidth = 3 / s; g.strokeStyle = '#2f76a6'; for (const o of arcs) if (o.coast) g.stroke(way(o));
+      for (const [c, l] of fine.land) { let p = null; for (const r of l) if (seen(r)) { if (!r.path) { r.path = new Path2D(); r.q.forEach((i, j) => run(r.path, fine.arcs[i < 0 ? ~i : i].p, i < 0, j > 0)); r.path.closePath(); } (p = p || new Path2D()).addPath(r.path); } if (p) { g.fillStyle = c; g.fill(p, 'evenodd'); } }
+      shade(); g.strokeStyle = g.fillStyle = '#4a9fd3'; for (const [z, o] of fine.rivers) { if (z > level + .4) break; if (seen(o)) { g.lineWidth = (z < level - 1.6 ? 2 : 1) / s; g.stroke(way(o)); } }
+      for (const [z, l] of fine.lakes) { if (z > level + .6) break; if (seen(l[0])) { const p = new Path2D(); for (const r of l) p.addPath(way(r)); g.fill(p, 'evenodd'); } }
+      if (home && wet) { const at = [0, 5.6, 6.7, 7.5]; for (const [z, o] of wet.rivers) { if (level < at[z]) break; if (seen(o)) { g.lineWidth = (level > at[z] + 1.1 && z < 3 || !z && level > 5.3 ? 2 : 1) / s; g.stroke(way(o)); } } for (const [z, o] of wet.lakes) if (level >= at[z] - .1 && seen(o)) g.fill(way(o)); }
+      g.lineWidth = 1 / s; if (home && near) { g.strokeStyle = '#7d5a5f66'; g.stroke(land.voiv); } g.strokeStyle = '#7d5a5f'; for (const o of arcs) g.stroke(way(o));
+    };
+    place(); if (fine && level > 3.9) return closer();
+    // until the finer map is here
+    layer(level < 3 ? land.far : land.mid); shade();
     if (near) { const x = land.box; g.save(); g.beginPath(); g.rect(x[0], x[1], x[2] - x[0], x[3] - x[1]); g.clip(); g.fillStyle = '#4a9fd3'; g.fillRect(x[0], x[1], x[2] - x[0], x[3] - x[1]); layer(land.near); g.strokeStyle = '#7d5a5f66'; g.lineWidth = 1 / s; g.stroke(land.voiv); g.restore(); }
   }
   function names(b, c) {
@@ -71,6 +105,7 @@ function makeGame(K) {
     if (!land || !G || !size[0]) return; const f = still() ? 1 : 1 - Math.exp(-dt * 11); for (const k of ['x', 'y']) v[k] += (t[k] - v[k]) * f; v.z *= (t.z / v.z) ** f; if (Math.abs(t.z / v.z - 1) < 1e-3) v.z = t.z; tick += dt;
     const key = [v.x.toFixed(7), v.y.toFixed(7), v.z.toFixed(1), size, D].join(), moves = G.pins.length || (pin && pin.t < .4); calmFor = key === drawn ? calmFor + dt : 0; const blurry = B && B.z !== v.z && calmFor > .09; if (key === drawn && !moves && !blurry) return; if (!drawn || !holds() || blurry) refill(); drawn = key;
     ctx.setTransform(D, 0, 0, D, 0, 0); { const k = v.z / B.z, x = size[0] / 2 + (B.x - v.x) * v.z - B.w / 2 * k, y = size[1] / 2 + (B.y - v.y) * v.z - B.h / 2 * k; ctx.imageSmoothingEnabled = k !== 1; ctx.drawImage(buf, k === 1 ? Math.round(x * D) / D : x, k === 1 ? Math.round(y * D) / D : y, B.w * k, B.h * k); }
+    if (G.ring && G.state === 'guess') for (const s of [0, -360, 360]) { const q = G.ring.map(o => at(o[0] + s, o[1])); if (Math.max(...q.map(o => o[0])) < 0 || Math.min(...q.map(o => o[0])) > size[0]) continue; ctx.beginPath(); if (!s) ctx.rect(-9, -9, size[0] + 18, size[1] + 18); q.forEach((o, i) => i ? ctx.lineTo(...o) : ctx.moveTo(...o)); ctx.closePath(); if (!s) { ctx.fillStyle = '#2b214038'; ctx.fill('evenodd'); } ctx.beginPath(); q.forEach((o, i) => i ? ctx.lineTo(...o) : ctx.moveTo(...o)); ctx.lineWidth = 6; ctx.strokeStyle = '#2b2140'; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = '#ffc83d'; ctx.stroke(); }
     for (const p of G.pins) { p.t += dt; const a = still() ? 1 : Math.min(1, Math.max(0, p.t - p.wait) / .9), [x1, y1] = at(p.to.lon, p.to.lat); if (p.at) { const [x0, y0] = at(...p.at), e = 1 - (1 - a) ** 3; ctx.setLineDash([8, 6]); ctx.lineDashOffset = -tick * 14; ctx.lineWidth = 5; ctx.strokeStyle = '#2b2140'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e); ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = '#ffc83d'; ctx.stroke(); ctx.setLineDash([]); needle(x0, y0, '#e4523b'); } if (a >= 1 || !p.at) needle(x1, y1 - (still() ? 0 : Math.abs(Math.sin(Math.min(1, (p.t - p.wait - .9) * 2.4) * Math.PI)) * 12), '#4f9d4a'); }
     if (pin && !G.pins.length) { pin.t += dt; const [x, y] = at(...pin.at), a = still() ? 1 : Math.min(1, pin.t / .25); needle(x, y - (1 - a) * 40, '#e4523b'); }
   }
@@ -119,8 +154,8 @@ function makeGame(K) {
     const g = G, p = g.places[g.round]; if (!next || next.p !== p || next.bad) next = prepare(p);
     if (!next.city) { $('gnext').disabled = true; $('gnext').textContent = 'Lecimy dalej...'; await next.wait; $('gnext').disabled = false; $('gnext').textContent = 'Następna runda'; } if (G !== g) return;
     if (next.bad) { K.toast(next.bad.message); return; }
-    const c = next.city; pin = null; g.pins = []; g.after = null; g.hint = false; g.state = 'fly'; g.left = limited();
-    K.go('game', () => { if (G !== g) return; document.body.dataset.g = 'fly'; $('gmap').className = 'win'; $('ginfo').hidden = true; $('gsum').hidden = true; $('ghint').disabled = false; $('ghint').setAttribute('aria-pressed', false); $('gok').disabled = true; $('gok').textContent = 'Postaw pinezkę'; { const pl = g.daily && p.area === 'poland'; $('gr').textContent = innerWidth <= 560 ? `${g.round + 1}/${ROUNDS}` + (pl ? ' Polska' : '') : `Runda ${g.round + 1} z ${ROUNDS}` + (pl ? ', Polska' : ''); } $('gp').textContent = num(g.total) + ' pkt'; clock(); home(true); drawn = ''; compass(c); K.build(c); if (g.city !== c) leave(g.city); g.city = c;
+    const c = next.city; pin = null; g.pins = []; g.after = null; g.hint = false; g.paid = 0; g.ring = null; g.told = {}; g.state = 'fly'; g.left = limited();
+    K.go('game', () => { if (G !== g) return; document.body.dataset.g = 'fly'; $('gmap').className = 'win'; $('ginfo').hidden = true; $('gsum').hidden = true; tips(false); $('gok').disabled = true; $('gok').textContent = 'Postaw pinezkę'; { const pl = g.daily && p.area === 'poland'; $('gr').textContent = innerWidth <= 560 ? `${g.round + 1}/${ROUNDS}` + (pl ? ' Polska' : '') : `Runda ${g.round + 1} z ${ROUNDS}` + (pl ? ', Polska' : ''); } $('gp').textContent = num(g.total) + ' pkt'; clock(); home(true); drawn = ''; compass(c); K.build(c); if (g.city !== c) leave(g.city); g.city = c;
       const after = g.places[g.round + 1]; next = after ? prepare(after) : null; });
   }
   function ready() { if (!G || G.state !== 'fly') return; G.state = 'guess'; document.body.dataset.g = 'guess'; G.fresh = true; size = [cv.clientWidth, cv.clientHeight]; home(true); if (!store.seen.length && !G.round) K.toast('Przeciągaj i przybliżaj miasto. Gdy wiesz, gdzie to jest, wbij pinezkę na mapie.', 7000); }
@@ -129,9 +164,9 @@ function makeGame(K) {
   const km = (a, b) => { const r = Math.PI / 180, h = Math.sin((b[1] - a[1]) * r / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin((b[0] - a[0]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
   const dist = d => d < 1 ? 'mniej niż kilometr' : d < 10 ? num(Math.round(d * 10) / 10) + ' km' : num(Math.round(d)) + ' km';
   function guess() {
-    if (!G || G.state !== 'guess') return; const p = G.places[G.round], a = AREA[area()], d = pin ? km(pin.at, [p.lon, p.lat]) : null; let pts = d === null ? 0 : Math.round(5000 * Math.exp(-Math.max(0, d - a.free) / a.reach)); if (G.hint) pts = Math.round(pts * .7);
-    G.state = 'result'; document.body.dataset.g = 'result'; K.hush(); G.total += pts; const r = { p, d, pts, at: pin && pin.at }; G.done.push(r); if (!store.seen.includes(p.id)) store.seen.push(p.id); if (!G.daily && open(p.area).every(q => store.seen.includes(q.id))) store.seen = store.seen.filter(i => !list[p.area].some(q => q.id === i)); if (G.daily) mark(); keep();
-    G.fresh = false; G.pins = [{ at: r.at, to: p, t: 0, wait: .7 }]; grow(false); $('gmap').classList.add('full'); $('ginfo').hidden = false; [$('gname').textContent, $('gwhere').textContent] = called(p); $('gfar').textContent = d === null ? 'Czas minął, a pinezki nie było.' : 'Pudło o ' + dist(d); if (d !== null && d <= a.free) $('gfar').textContent = 'W punkt! ' + dist(d).replace(/^./, c => c.toUpperCase()) + ' od środka.'; $('gsee').textContent = 'Obejrzyj miasto'; $('gnext').textContent = G.round + 1 < ROUNDS ? 'Następna runda' : 'Zobacz wynik';
+    if (!G || G.state !== 'guess') return; const p = G.places[G.round], a = AREA[area()], d = pin ? km(pin.at, [p.lon, p.lat]) : null; let pts = d === null ? 0 : Math.round(5000 * Math.exp(-Math.max(0, d - a.free) / a.reach)); pts = Math.round(pts * (100 - G.paid) / 100); tips(false); G.ring = null;
+    G.state = 'result'; document.body.dataset.g = 'result'; K.hush(); G.total += pts; const r = { p, d, pts, at: pin && pin.at }; if (G.paid) r.paid = G.paid; G.done.push(r); if (!store.seen.includes(p.id)) store.seen.push(p.id); if (!G.daily && open(p.area).every(q => store.seen.includes(q.id))) store.seen = store.seen.filter(i => !list[p.area].some(q => q.id === i)); if (G.daily) mark(); keep();
+    G.fresh = false; G.pins = [{ at: r.at, to: p, t: 0, wait: .7 }]; grow(false); $('gmap').classList.add('full'); $('ginfo').hidden = false; [$('gname').textContent, $('gwhere').textContent] = called(p); $('gfar').textContent = d === null ? 'Czas minął, a pinezki nie było.' : 'Pudło o ' + dist(d); if (d !== null && d <= a.free) $('gfar').textContent = 'W punkt! ' + dist(d).replace(/^./, c => c.toUpperCase()) + ' od środka.'; $('gcost').hidden = !G.paid; $('gcost').textContent = `Podpowiedzi zabrały ${G.paid}% punktów.`; $('gsee').textContent = 'Obejrzyj miasto'; $('gnext').textContent = G.round + 1 < ROUNDS ? 'Następna runda' : 'Zobacz wynik';
     const room = () => [Math.min(200, size[0] * .3), Math.min(size[1] * .8, $('ginfo').offsetHeight + $('ghud').offsetHeight + 90)]; G.after = () => { show(r.at ? [r.at, [p.lon, p.lat]] : [[p.lon - 3, p.lat - 2], [p.lon + 3, p.lat + 2]], room()); t.y += ($('ginfo').offsetHeight - $('ghud').offsetHeight - 20) / 2 / t.z; }; G.after();
     count($('gpts'), pts, ' pkt', () => { $('gp').textContent = num(G ? G.total : 0) + ' pkt'; note(pts > 4000 ? [523, 659, 784, 1047] : pts > 1500 ? [440, 554, 659] : [294, 220], .09); }); $('gbar').style.width = '0'; setTimeout(() => $('gbar').style.width = pts / 50 + '%', 60);
   }
@@ -147,10 +182,31 @@ function makeGame(K) {
   }
   function quit() { if (G) leave(G.city); G = null; next = null; document.body.dataset.g = ''; K.go('start'); }
   $('gstart').onclick = start; $('gok').onclick = guess; $('gnext').onclick = follow; $('gsee').onclick = see; $('gquit').onclick = quit; $('gmenu').onclick = quit; $('gagain').onclick = start;
-  $('ghint').onclick = () => { if (!G || G.state !== 'guess' || G.hint) return; G.hint = true; $('ghint').disabled = true; $('ghint').setAttribute('aria-pressed', true); K.toast('Napisy włączone. Ta runda da najwyżej 3500 punktów.'); note([660, 880], .05); };
+  /* ---------- hints: each has its price, in any order. A simulation of three kinds of players set the prices: whoever is lost gains, whoever knows loses ---------- */
+  const PRICE = { a: 10, c: 20, b: 30 }, hour = tz => new Date().toLocaleTimeString('pl', { hour: '2-digit', minute: '2-digit', ...(tz && { timeZone: tz }) });
+  function tips(on) {
+    const g = G, p = g.places[g.round], sea = p.area === 'poland', t = g.told; $('gtips').hidden = !on; $('ghint').setAttribute('aria-expanded', on); $('ghint').textContent = g.paid ? `Podpowiedzi −${g.paid}%` : 'Podpowiedzi';
+    for (const b of $('gtips').querySelectorAll('button')) { const k = b.dataset.t, got = k in t; b.className = got ? 'got' : ''; b.disabled = got; b.firstChild.textContent = got ? t[k] : k === 'a' ? sea ? 'Jak daleko stąd do morza?' : 'Która jest tam godzina?' : k === 'b' ? 'Zaznacz okolicę na mapie' : 'Pokaż nazwy ulic i miejsc'; b.lastChild.textContent = got ? '✓' : `−${PRICE[k]}%`; }
+    $('gmax').textContent = `Ta runda da najwyżej ${num(50 * (100 - g.paid))} punktów.`;
+  }
+  // a circle that holds the place, but not in the middle; the same for everybody
+  function around(p) {
+    const R = AREA[area()].ring, h = [...p.id].reduce((s, c) => Math.imul(s ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261), go = (lat, lon, d, a) => { const r = Math.PI / 180, x = d / 6371, f = lat * r, n = Math.asin(Math.sin(f) * Math.cos(x) + Math.cos(f) * Math.sin(x) * Math.cos(a)); return [lon + Math.atan2(Math.sin(a) * Math.sin(x) * Math.cos(f), Math.cos(x) - Math.sin(f) * Math.sin(n)) / r, n / r]; };
+    const [lon, lat] = go(p.lat, p.lon, R * .82 * Math.sqrt((h % 997) / 997), (h >>> 10) / 4194304 * 2 * Math.PI); return Array.from({ length: 73 }, (_, i) => go(lat, lon, R, i / 72 * 2 * Math.PI));
+  }
+  function tell1(k) {
+    const g = G; if (!g || g.state !== 'guess' || k in g.told) return; const p = g.places[g.round]; g.paid += PRICE[k];
+    if (k === 'a') g.told.a = p.area === 'poland' ? p.sea < 3 ? 'Morze jest tuż obok.' : `Do morza jest stąd ${num(p.sea)} km.` : `Tam jest teraz ${hour(p.tz)}, u Ciebie ${hour()}.`;
+    if (k === 'b') { g.told.b = 'Miejsce leży w kole na mapie.'; g.ring = around(p); g.fresh = true; drawn = ''; g.after = () => { if (g.fresh && g.ring) show(g.ring.map(q => [Math.max(-180, Math.min(180, q[0])), Math.max(-72, Math.min(78, q[1]))]), [24, 24], true); }; g.after(); }
+    if (k === 'c') { g.told.c = 'Nazwy są na mapie miasta.'; g.hint = true; }
+    tips(true); note([660, 880], .05);
+  }
+  $('ghint').onclick = () => { if (G && G.state === 'guess') { K.hush(); tips($('gtips').hidden); note([392], .04); } };
+  $('gtips').onclick = e => { const b = e.target.closest('button'); if (b) tell1(b.dataset.t); };
+  $('view').addEventListener('pointerdown', () => { if (G && !$('gtips').hidden) tips(false); });
   const canShare = !!navigator.share && matchMedia('(pointer:coarse)').matches;
   $('gshare').onclick = async () => {
-    const line = G.done.map(r => r.pts > 4000 ? '🟩' : r.pts > 1500 ? '🟨' : '🟥').join(''), en = LANG.now === 'en', sum = num(G.total) + ' / ' + num(ROUNDS * 5000), s = `Geokwadrat ${G.daily ? 'Daily #' + G.daily : (en ? 'Where is it? ' : 'Gdzie to jest? ') + T(AREA[set.area].t)}\n${line} ${sum}\nhttps://geokwadrat.pl`;
+    const line = G.done.map(r => r.pts > 4000 ? '🟩' : r.pts > 1500 ? '🟨' : '🟥').join('') + (G.done.some(r => r.paid) ? ' 💡' : ''), en = LANG.now === 'en', sum = num(G.total) + ' / ' + num(ROUNDS * 5000), s = `Geokwadrat ${G.daily ? 'Daily #' + G.daily : (en ? 'Where is it? ' : 'Gdzie to jest? ') + T(AREA[set.area].t)}\n${line} ${sum}\nhttps://geokwadrat.pl`;
     if (canShare) try { return await navigator.share({ text: s }); } catch (e) { if (e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(s); K.toast('Wynik skopiowany.'); } catch { K.toast(s, 7000); }
   };
@@ -162,7 +218,7 @@ function makeGame(K) {
   const past = store.daily.past = store.daily.past || {}; if (store.daily.day && store.daily.done) { past[store.daily.day] = store.daily.done; delete store.daily.day; delete store.daily.done; }
   const played = (n = today()) => past[n] || [], total = o => o.reduce((a, r) => a + r.pts, 0);
   // the day is written down after every round, so a closed window loses nothing
-  function mark() { const s = store.daily; past[G.daily] = G.done.map(r => ({ d: r.d && Math.round(r.d * 10) / 10, pts: r.pts, at: r.at && r.at.map(v => Math.round(v * 1e3) / 1e3) })); if (G.done.length < ROUNDS || !G.live) return; s.row = s.last === G.daily - 1 ? (s.row || 0) + 1 : 1; s.last = G.daily; s.days = (s.days || 0) + 1; s.sum = (s.sum || 0) + G.total; s.top = Math.max(s.top || 0, G.total); }
+  function mark() { const s = store.daily; past[G.daily] = G.done.map(r => ({ ...(r.paid && { paid: r.paid }), d: r.d && Math.round(r.d * 10) / 10, pts: r.pts, at: r.at && r.at.map(v => Math.round(v * 1e3) / 1e3) })); if (G.done.length < ROUNDS || !G.live) return; s.row = s.last === G.daily - 1 ? (s.row || 0) + 1 : 1; s.last = G.daily; s.days = (s.days || 0) + 1; s.sum = (s.sum || 0) + G.total; s.top = Math.max(s.top || 0, G.total); }
   function board() { const s = store.daily; $('gday').innerHTML = [['Dni z rzędu', s.row], ['Zagrane dni', s.days], ['Średnia', Math.round(s.sum / s.days)], ['Najlepszy', s.top]].map(([a, b]) => `<div><b>${num(b || 0)}</b><small>${a}</small></div>`).join(''); left(); }
   let leftT = 0; function left() { clearTimeout(leftT); if (!G || !G.live || G.state !== 'sum') return; const n = new Date(), s = Math.max(0, (new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 1000 | 0), two = v => String(v).padStart(2, '0'); $('gnew').textContent = G.daily !== today() ? 'Dzisiejsza gra się skończyła. Zagraj w nową.' : `Nowe miejsca za ${s / 3600 | 0}:${two(s / 60 % 60 | 0)}:${two(s % 60)}`; leftT = setTimeout(left, 1000); }
   async function daily(day) { // today, or a day from the archive
@@ -185,7 +241,7 @@ function makeGame(K) {
   async function tell() { try { await roster(); } catch { return; } const o = played(), n = o.length; $('dnum').textContent = '#' + today(); $('dsub').textContent = n >= ROUNDS ? 'Dzisiejszy wynik: ' + num(total(o)) + ' pkt' : n ? `Zagrane ${n} z 5` : '5 miejsc na dziś, te same dla wszystkich'; }
   $('goDaily').onclick = () => daily(); $('goDaily').onpointerenter = async () => { try { atlas(); await roster(); if (played().length < ROUNDS && !plans.daily) plans.daily = prepare(placesOf(today())[played().length]); } catch {} }; tell();
   $('goGame').onclick = () => { setup(); ahead(); K.go('setup'); };
-  addEventListener('keydown', e => { if (!G || K.screen() !== 'game' || e.target.closest('button,dialog')) return; if (e.key === 'Enter' && G.state === 'guess' && pin && document.activeElement !== cv) guess(); else if ((e.key === 'Enter' || e.key === ' ') && G.state === 'result') { e.preventDefault(); if (!$('gnext').disabled) follow(); } else if (e.key === 'Escape' && G.state === 'guess') grow(false); });
+  addEventListener('keydown', e => { if (!G || K.screen() !== 'game' || e.target.closest('button,dialog')) return; if (e.key === 'Enter' && G.state === 'guess' && pin && document.activeElement !== cv) guess(); else if ((e.key === 'Enter' || e.key === ' ') && G.state === 'result') { e.preventDefault(); if (!$('gnext').disabled) follow(); } else if (e.key === 'Escape' && G.state === 'guess') { tips(false); grow(false); } });
   let beep = 0;
   return {
     ready, today: tell, speak() { drawn = ''; tell(); if (!$('setup').hidden && list) setup(); if (G && G.done.length && G.state === 'result') [$('gname').textContent, $('gwhere').textContent] = called(G.done[G.done.length - 1].p); }, get on() { return !!G && K.screen() === 'game'; }, get names() { return !!G && (G.hint || G.state === 'result'); }, get covers() { return !!G && K.screen() === 'game' && (G.state === 'result' || G.state === 'sum') && !$('gmap').classList.contains('away') && $('gmap').classList.contains('full'); }, get open() { return !!G && G.state === 'result'; },

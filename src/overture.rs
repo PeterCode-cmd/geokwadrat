@@ -768,10 +768,21 @@ fn waiting<T>(result: &Result<T, String>) -> Result<(), String> {
     Ok(())
 }
 
+/// Things that stand out of a city although the map does not count them as buildings.
+const TOWERS: &[&str] = &["storage_tank", "silo", "gasometer", "water_tower", "lighthouse", "tower", "communications_tower", "chimney", "mast"];
+
+/// What the plain copies of OpenStreetMap in the cache do not have.
+pub fn extras(center: Geo, radius: f64, cache: &Path) -> Result<Vec<Element>, String> {
+    let (main, more) = load(center, radius, 1, cache, &|| true)?;
+    let new = |e: &Element| !e.tag("cover").is_empty() || !e.tag("waterway").is_empty() || !e.tag("aeroway").is_empty() || !e.tag("sport").is_empty() || !e.tag("barrier").is_empty()
+        || e.is("man_made", TOWERS) || e.is("natural", &["heath", "wetland", "bare_rock", "scree", "shingle", "scrub", "fell"]) || e.is("landuse", &["vineyard", "orchard"]) || e.is("leisure", &["marina"]);
+    Ok(main.into_iter().chain(more).filter(new).collect())
+}
+
 /// Parks, water, land use and districts. The second list has trees, piers and bridges.
 fn land(bounds: &Bounds, cache: &Path, wanted: Wanted) -> Result<(Vec<Element>, Vec<Element>), String> {
     let want = ["class", "subtype", "names", "source_tags", "population"];
-    let (base, places) = both(|| gather("base", &["infrastructure", "land", "land_use", "water"], &want, bounds, cache, wanted), || gather("divisions", &["division"], &want, bounds, cache, wanted));
+    let (base, places) = both(|| gather("base", &["infrastructure", "land", "land_use", "water", "land_cover"], &want, bounds, cache, wanted), || gather("divisions", &["division"], &want, bounds, cache, wanted));
     waiting(&places)?;
     let (zoom, list) = base?;
     let (mut main, mut more) = (Vec::new(), Vec::new());
@@ -779,26 +790,41 @@ fn land(bounds: &Bounds, cache: &Path, wanted: Wanted) -> Result<(Vec<Element>, 
         let class = text(&w.tags, "class");
         let mut tags: HashMap<String, String> = inner(&w.tags, "source_tags").as_object().map_or(HashMap::new(), |t| t.iter().filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_string()))).collect());
         names(&w.tags, &mut tags);
+        // here the sea is an area; a breakwater that is also a bit of coast would make the plan flood the land around it
+        if tags.get("natural").is_some_and(|v| v == "coastline") {
+            tags.remove("natural");
+        }
         if class == "ocean" || w.layer == "water" && w.shape == Shape::Area && !tags.contains_key("natural") && !tags.contains_key("leisure") {
             tags.insert("natural".into(), "water".into());
+            if class == "ocean" {
+                tags.insert("sea".into(), "yes".into());
+            }
+        }
+        // what a satellite saw on the ground: it fills the gaps of the map
+        if w.layer == "land_cover" {
+            if w.shape == Shape::Area {
+                more.push(area(w.lines, zoom, HashMap::from([("cover".to_string(), text(&w.tags, "subtype"))])));
+            }
+            continue;
         }
         let has = |k: &str, l: &[&str]| tags.get(k).is_some_and(|v| l.contains(&v.as_str()));
         let point = |p: (i64, i64)| vec![geo(p, zoom)];
         match w.shape {
             Shape::Point => {
                 let node = has("amenity", &["police", "fire_station", "library", "bus_station", "hospital", "place_of_worship"]) || has("tourism", &["museum"]) || has("railway", &["station", "halt"]) || has("man_made", &["water_tower"]);
-                if node || has("natural", &["tree"]) {
-                    let list = if node { &mut main } else { &mut more };
+                let tower = has("man_made", TOWERS);
+                if node || tower || has("natural", &["tree"]) {
+                    let list = if node && !tower { &mut main } else { &mut more };
                     list.extend(w.lines.iter().map(|l| Element { tags: tags.clone(), lines: vec![point(l[0])], kind: Kind::Node }));
                 }
             }
             Shape::Line => {
-                if has("natural", &["tree_row"]) || has("man_made", &["pier", "breakwater"]) {
+                if has("natural", &["tree_row"]) || has("man_made", &["pier", "breakwater"]) || has("barrier", &["city_wall"]) || has("waterway", &["river", "canal", "stream", "ditch", "drain"]) || has("aeroway", &["runway", "taxiway"]) {
                     more.extend(w.lines.iter().map(|l| Element { tags: tags.clone(), lines: vec![l.iter().map(|p| geo(*p, zoom)).collect()], kind: Kind::Way }));
                 }
             }
             Shape::Area => {
-                let small = has("man_made", &["pier", "bridge", "breakwater"]);
+                let small = has("man_made", &["pier", "bridge", "breakwater"]) || has("barrier", &["city_wall"]) || has("man_made", TOWERS) || has("aeroway", &["apron", "helipad"]);
                 // the infrastructure layer repeats bridges of streets
                 if w.layer == "infrastructure" && !small && !["amenity", "man_made", "railway", "public_transport"].iter().any(|k| tags.contains_key(*k)) {
                     continue;
@@ -834,6 +860,21 @@ fn land(bounds: &Bounds, cache: &Path, wanted: Wanted) -> Result<(Vec<Element>, 
         }
     }
     Ok((main, more))
+}
+
+/// Everything the source has here, for checks of what a city leaves out: layer, shape, subtype, class, some tags, and the outline.
+pub fn census(center: Geo, radius: f64, cache: &Path) -> Result<Vec<(String, u8, String, String, String, Vec<Vec<Geo>>)>, String> {
+    let (dy, dx) = (radius / 111_250.0, radius / (111_320.0 * center.0.to_radians().cos()));
+    let bounds = &Bounds { south: center.0 - dy, west: center.1 - dx, north: center.0 + dy, east: center.1 + dx };
+    let mut out = Vec::new();
+    for (theme, layers) in [("base", &["infrastructure", "land", "land_use", "water", "land_cover"][..]), ("buildings", &["building"][..]), ("transportation", &["segment"][..])] {
+        let (zoom, list) = gather(theme, layers, &["class", "subtype", "names", "source_tags", "surface", "height"], bounds, cache, &|| true)?;
+        for w in list {
+            let shape = match w.shape { Shape::Point => 0, Shape::Line => 1, Shape::Area => 2 };
+            out.push((w.layer.clone(), shape, text(&w.tags, "subtype"), text(&w.tags, "class"), text(&w.tags, "source_tags"), w.lines.iter().map(|l| l.iter().map(|p| geo(*p, zoom)).collect()).collect()));
+        }
+    }
+    Ok(out)
 }
 
 /// Buildings with their addresses. The second list has the parts of buildings.
