@@ -19,6 +19,8 @@ The game looks different now, mostly because every country looks like itself.
 - **Cars, taxis, buses and boats** change with the country, and so do the lines painted on the road.
 - **Hints** in the guessing game: the local time, the names of streets, or a circle on the map. Each one costs points.
 - **A better map to guess on**, with rivers, lakes and mountains that get sharper as you zoom in.
+- **Hills you can see.** From above a real hill looks flat, so low and middle hills are drawn up to twice as high, with a sunny and a shaded side. High mountains stay almost as they are. Only the picture changes, not the saved SimCity 2000 file.
+- **Houses on slopes** have more floors on the lower side, castle walls climb in small steps, and nothing hangs over the edge of the map.
 - **Fixed:** in some harbour towns the sea covered the whole city, and along steep coasts the sea was not level.
 
 ## Build a city from a real place
@@ -60,7 +62,7 @@ side of the road the cars use. Then drop a pin on the map. The closer, the more 
 - **Hints**: stuck? Buy the local time, the names on the map or the area to look in, for a part of the points
 - **Your rules**: the world or Poland only, with or without a clock
 
-![Six cities from the game: Reykjavík, Kyoto, La Paz, Marrakesh, Hanoi, Rio de Janeiro](docs/cities.png)
+![Six cities from the game: Reykjavík, Lisbon, La Paz, Marrakesh, Hanoi, Rio de Janeiro](docs/cities.png)
 
 It works on phones, and in English and Polish.
 
